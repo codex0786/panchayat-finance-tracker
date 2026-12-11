@@ -86,6 +86,40 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .pft .st-ok{color:var(--color-ok)}.pft .st-warn{color:var(--color-warn)}.pft .st-bad{color:var(--color-bad)}
 .pft table.score th{white-space:normal;min-width:72px}
 .pft table.score tbody tr:not(.total):hover td{background:var(--color-bg)}
+.pft .howto{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:72ch}
+.pft .find-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md)}
+.pft a.find{display:flex;flex-direction:column;gap:var(--cds-gap-sm);text-decoration:none;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.pft a.find:hover{border-color:var(--color-fg-muted)}
+.pft .find .big{font-family:var(--font-anthropic-serif);font-size:calc(var(--cds-font-size-title) * 1.3);line-height:1.05;font-variant-numeric:tabular-nums}
+.pft .find p{font-size:var(--cds-font-size-body);line-height:1.45}
+.pft .find .more{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:auto}
+.pft .seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.pft .seg button{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.pft .seg button[aria-pressed=true]{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
+.pft .mapwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:var(--cds-gap-xl);align-items:start}
+@media (max-width:760px){.pft .mapwrap{grid-template-columns:1fr}}
+.pft .maplegend{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg)}
+.pft .sw.lg{width:14px;height:14px;margin-right:8px;vertical-align:-3px;border:1px solid var(--color-border-line)}
+.pft .sw.hatch{background:repeating-linear-gradient(45deg,var(--color-panel) 0 3px,var(--cds-chart-muted) 3px 4px)}
+.pft .side{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.pft .rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pft .rank li{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);padding:5px 6px;border-radius:6px;cursor:pointer;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.pft .rank li:hover,.pft .rank li:focus{background:var(--color-bg);outline:none}
+.pft .rank b{font-weight:var(--cds-font-weight-medium)}
+.pft .waffles{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xl);align-items:flex-start}
+.pft figure.waffle{margin:0;display:flex;flex-direction:column;gap:6px}
+.pft figure.waffle figcaption{font-weight:var(--cds-font-weight-medium);text-align:center}
+.pft table.parts{width:auto;flex:1 1 280px;min-width:260px}
+.pft table.parts td{vertical-align:top;font-size:var(--cds-font-size-body)}
+.pft table.parts td:first-child{white-space:normal}
+.pft table.parts .pn{font-weight:var(--cds-font-weight-medium)}
+.pft table.parts .muted{margin-left:15px;max-width:34ch}
+.pft p.zero{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:80ch}
+.pft p.zero b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.pft details.full{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.pft details.full[open] summary{margin-bottom:var(--cds-gap-md)}
+.pft .read{border-left:3px solid var(--color-border-line);padding-left:var(--cds-pad-md);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:80ch}
+.pft .read b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 </style>
 </head>
 <body>
@@ -95,8 +129,18 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <h1>Panchayat Finance Tracker: state benchmarks</h1>
     <p class="lede" id="takeaway">In <span data-draw="t-period">—</span>, the average Gram Panchayat received <b data-draw="t-receipts">—</b> a year. Its own revenue was <b data-draw="t-osr">—</b> of that, and money it raised locally from taxes, fees and charges just <b data-draw="t-core">—</b>. The rest is grants.</p>
     <p class="muted" style="margin-top:var(--cds-gap-sm)">₹ per Gram Panchayat per year, from RBI's balanced panel of 2.25 lakh panchayats (85% of all). XV Finance Commission grant use from eGramSwaraj. State level only.</p>
-    <nav class="nav" aria-label="Sections"><span class="muted">Jump to:</span><a href="#readiness">16th Finance Commission readiness</a><a href="#idle">Unspent grants and interest</a><a href="#coverage">How complete the data is</a><a href="#profile">State profile</a></nav>
+    <p class="howto">Every figure is a state average per Gram Panchayat (village council). Hover over any chart for details, and click a state on the map or in a chart to open its profile.</p>
+    <nav class="nav" aria-label="Sections"><span class="muted">Jump to:</span><a href="#rupee">Where ₹100 comes from</a><a href="#map">Map</a><a href="#readiness">16th Finance Commission readiness</a><a href="#idle">Unspent grants and interest</a><a href="#coverage">How complete the data is</a><a href="#profile">State profile</a></nav>
   </header>
+
+  <section id="findings" aria-label="Key findings">
+    <div class="find-grid">
+      <a class="find" href="#rupee"><div class="big" data-draw="f-grants" data-source="receipts">—</div><p>of every ₹100 a Gram Panchayat receives comes as <b>grants</b> from the Centre and the state.</p><span class="more">2022-25 average · see the breakdown</span></a>
+      <a class="find" href="#rupee"><div class="big" data-draw="f-core" data-source="receipts">—</div><p>of every ₹100 is <b>raised locally</b>, from property tax, fees and charges.</p><span class="more">2022-25 average · see the breakdown</span></a>
+      <a class="find" href="#readiness"><div class="big" data-draw="f-floor" data-source="readiness">—</div><p>states raise the <b>₹1,200 per household</b> that the 16th Finance Commission will require from 2028-29. <span data-draw="f-closest" data-source="readiness"></span></p><span class="more">2024-25 · see the readiness check</span></a>
+      <a class="find" href="#idle"><div class="big" data-draw="f-idle" data-source="xvfc">—</div><p>of XV Finance Commission grants lay <b>unspent</b> with village panchayats at the end of 2025-26.</p><span class="more">see unspent grants</span></a>
+    </div>
+  </section>
 
   <div class="ctl" id="controls">
     <label class="muted" for="pft-year">Period</label>
@@ -133,6 +177,28 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       <div class="muted">Interest within own revenue</div>
       <div class="v" data-draw="k-interest">—</div>
       <div class="muted">earned mostly on unspent grants</div>
+    </div>
+  </section>
+
+  <section class="card" id="rupee" data-embeddable>
+    <div class="row">
+      <h2>Where every ₹100 comes from</h2>
+      <div class="ctl"><label class="muted" for="pft-rupee-state">Compare All-India with</label><select class="dash-select" id="pft-rupee-state" data-draw="rupee-select" data-source="receipts" aria-label="State to compare"></select></div>
+    </div>
+    <p class="read">Each grid is ₹100 of a panchayat’s income, one square per rupee. <b>Grey is grants</b>, money handed down by the Centre and the state. The coloured squares are what panchayats bring in themselves. The period follows the selector above.</p>
+    <div class="chart" data-draw="rupee" data-source="receipts" style="min-height:260px"></div>
+  </section>
+
+  <section class="card" id="map" data-embeddable>
+    <div class="row"><h2>Map: how the states compare</h2></div>
+    <div class="seg" id="pft-map-metric" role="group" aria-label="What the map shows"></div>
+    <p class="lede" data-draw="map-title">—</p>
+    <div class="mapwrap">
+      <div class="chart" data-draw="map" data-source="receipts" style="min-height:420px"></div>
+      <div class="side">
+        <div data-draw="map-side" data-source="receipts"></div>
+        <p class="read" data-draw="map-read">—</p>
+      </div>
     </div>
   </section>
 
@@ -239,6 +305,11 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
   <section class="card" id="readiness" data-embeddable>
     <h2>16th Finance Commission readiness: can panchayats meet the own-revenue rule?</h2>
     <p class="lede">From 2028-29, a Gram Panchayat gets the performance grant only if its own revenue is at least <b data-draw="c-floor">—</b> per household a year and grows at least <b data-draw="c-growth">—</b> a year. In 2024-25, on state averages, <b data-draw="r-meets">—</b> of <b data-draw="r-states">—</b> states clear the floor with money they raise locally. The All-India average is <b data-draw="r-india">—</b> per household.</p>
+    <h3>How far each state is from the floor: money raised locally per household, 2024-25</h3>
+    <div class="chart" data-draw="r-progress" data-source="readiness" style="min-height:360px"></div>
+    <p class="read">A full bar would meet the floor. Only states that reported some money raised locally are drawn; the rest are listed below the chart. Click a state for its profile.</p>
+    <details class="full">
+    <summary>Full scorecard: all four checks for every state</summary>
     <div class="scroll">
       <table class="score" data-source="readiness" data-row-key="state">
         <thead><tr>
@@ -255,6 +326,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       </table>
     </div>
     <p class="muted">Green: passes the check. The four checks are the ₹1,200 floor and the 2.5% growth rule, both on money raised locally, own tax reported to eGramSwaraj in all three years, and at least 90% of panchayats in RBI's sample (a stand-in for the Commission's entry condition that every panchayat's accounts be online). Click a state to open its profile.</p>
+    </details>
     <p class="muted flag">How to read this: these are state averages, so a state can pass while many of its panchayats fail. Households are from the 2011 Census; there are more today, so per-household figures are likely overstated. A zero often means taxes are not reported to eGramSwaraj, not that none are collected (Karnataka and Keralam keep their own systems). The Commission counts own revenue "from all streams", so interest may count; the stricter measure is used here, with the looser one alongside.</p>
   </section>
 
@@ -299,7 +371,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       <dt>Per household and per person</dt><dd>RBI's average per panchayat divided by the state's rural households (or rural residents) per panchayat. Households and population are from the 2011 Census, the latest available; Andhra Pradesh and Telangana are split using Telangana's own 2011 figures. Panchayat counts are MoPR's (3 December 2025). This assumes RBI's sample is typical of all panchayats in the state.</dd>
       <dt>16th Finance Commission tests</dt><dd>From 2028-29 a Gram Panchayat qualifies for the performance grant if its own revenue is at least ₹1,200 per household a year and grows at least 2.5% a year (Report, Vol I, para 10.97). The basic grant already requires every panchayat's provisional and audited accounts to be online. The scorecard applies the own-revenue tests to state averages of money raised locally, and uses the share of panchayats in RBI's sample as a stand-in for the accounts condition.</dd>
       <dt>Unspent grants per panchayat</dt><dd>eGramSwaraj's unspent XV Finance Commission balance for the state's village panchayats at year end, divided by the number of Gram Panchayats.</dd>
-      <dt>Sources</dt><dd>Reserve Bank of India, Finances of Panchayati Raj Institutions (19 November 2026), Appendix I (receipts) and Appendix II (expenditure); Ministry of Panchayati Raj, eGramSwaraj XV Finance Commission receipt and expenditure report. RBI Table II.1 for panchayat counts and sample coverage; Census of India 2011 for rural population and households; 16th Finance Commission Report Vol I, chapter 10. Manipur, Meghalaya and Nagaland are not in RBI's panel.</dd>
+      <dt>Sources</dt><dd>Reserve Bank of India, Finances of Panchayati Raj Institutions (19 November 2026), Appendix I (receipts) and Appendix II (expenditure); Ministry of Panchayati Raj, eGramSwaraj XV Finance Commission receipt and expenditure report. RBI Table II.1 for panchayat counts and sample coverage; Census of India 2011 for rural population and households; 16th Finance Commission Report Vol I, chapter 10. State boundaries: DataMeet India community, CC BY 4.0 (simplified). Manipur, Meghalaya and Nagaland are not in RBI's panel.</dd>
     </dl>
   </details>
 </div>
@@ -310,6 +382,9 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="dash-shim.js"></script>
 <script src="page.js"></script>
 <script src="extra.js"></script>
+<script src="topo.js"></script>
+<script src="geo.js"></script>
+<script src="extra2.js"></script>
 <script>window.dash._runAll();</script>
 </body>
 </html>
