@@ -24,3 +24,7 @@ The figures are state averages from RBI's balanced panel of 2.25 lakh panchayats
 
 ## Files
 Static site with no build step: `index.html`, `page.js` and `extra.js` (the charts), `data.js` (embedded data), `dash-shim.js`, and `d3.min.js` (D3 v7, ISC licence). The state outlines are pre-drawn SVG paths inside `data.js`.
+
+## Cities
+
+The Cities section covers 43 city governments from Praja Foundation's *Fiscal Empowerment of City Governments Report 2026* (May 2026): how each one's 2023-24 income splits between property tax, other taxes, fees and charges, grants and loans, income per resident, and 2025-26 budget size. Code: `extra3.js`; data: the `cities` table in `data.js`.

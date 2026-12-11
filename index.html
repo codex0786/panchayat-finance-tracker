@@ -120,6 +120,11 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .pft details.full[open] summary{margin-bottom:var(--cds-gap-md)}
 .pft .read{border-left:3px solid var(--color-border-line);padding-left:var(--cds-pad-md);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:80ch}
 .pft .read b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.pft svg text.axis-t{fill:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pft table.parts tr.tot td{border-top:1px solid var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
+.pft #cities h3{margin-top:var(--cds-gap-lg)}
+.pft #cities .find-grid{margin:var(--cds-gap-md) 0}
+.pft #cities a.find{background:var(--color-bg)}
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <p class="lede" id="takeaway">In <span data-draw="t-period">—</span>, the average Gram Panchayat received <b data-draw="t-receipts">—</b> a year. Its own revenue was <b data-draw="t-osr">—</b> of that, and money it raised locally from taxes, fees and charges just <b data-draw="t-core">—</b>. The rest is grants.</p>
     <p class="muted" style="margin-top:var(--cds-gap-sm)">₹ per Gram Panchayat per year, from RBI's balanced panel of 2.25 lakh panchayats (85% of all). XV Finance Commission grant use from eGramSwaraj. State level only.</p>
     <p class="howto">Every figure is a state average per Gram Panchayat (village council). Hover over any chart for details, and click a state on the map or in a chart to open its profile.</p>
-    <nav class="nav" aria-label="Sections"><span class="muted">Jump to:</span><a href="#rupee">Where ₹100 comes from</a><a href="#map">Map</a><a href="#readiness">16th Finance Commission readiness</a><a href="#idle">Unspent grants and interest</a><a href="#coverage">How complete the data is</a><a href="#profile">State profile</a></nav>
+    <nav class="nav" aria-label="Sections"><span class="muted">Jump to:</span><a href="#rupee">Where ₹100 comes from</a><a href="#map">Map</a><a href="#cities">Cities</a><a href="#readiness">16th Finance Commission readiness</a><a href="#idle">Unspent grants and interest</a><a href="#coverage">How complete the data is</a><a href="#profile">State profile</a></nav>
   </header>
 
   <section id="findings" aria-label="Key findings">
@@ -359,6 +364,46 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <p class="muted">A panchayat enters RBI's sample only if it reported receipts and spending in all three years, after the top and bottom 0.5% are dropped. So the share in the sample is the best available stand-in for how many panchayats keep usable accounts. eGramSwaraj's own books-closed report could not be downloaded for this version.</p>
   </section>
 
+  <section class="card" id="cities" data-embeddable>
+    <h2>Cities: how municipal corporations earn their money</h2>
+    <p class="lede">City governments lean on grants too, though less than panchayats. In 2023-24 the typical city raised <b data-draw="cy-own" data-source="cities">—</b> of every ₹100 itself, and property tax brought in just <b data-draw="cy-pt" data-source="cities">—</b>. In <b data-draw="cy-dep" data-source="cities">—</b> cities, state and central grants were worth more than everything the city raised on its own.</p>
+    <div class="find-grid">
+      <a class="find" href="#city-rupee-anchor"><div class="big" data-draw="cy-own-big" data-source="cities">—</div><p>of every ₹100 the <b>typical city</b> raises itself, from taxes, fees and charges (median of 38 cities).</p><span class="more">2023-24 · see one city's breakdown</span></a>
+      <a class="find" href="#city-rupee-anchor"><div class="big" data-draw="cy-pt-big" data-source="cities">—</div><p>of every ₹100 comes from <b>property tax</b>, the main local tax, in the typical city.</p><span class="more">2023-24 · median</span></a>
+      <a class="find" href="#city-ranked"><div class="big" data-draw="cy-mumbai" data-source="cities">—</div><p><b>Mumbai's 2025-26 budget</b> <span data-draw="cy-mumbai-note" data-source="cities"></span></p><span class="more">see the full table</span></a>
+    </div>
+    <div class="row" id="city-rupee-anchor">
+      <h3>Where every ₹100 comes from: one city against the average</h3>
+      <div class="ctl"><label class="muted" for="pft-city">City</label><select class="dash-select" id="pft-city" data-draw="city-select" data-source="cities" aria-label="City to compare"></select></div>
+    </div>
+    <p class="read">One square per rupee. <b>Grey is grants</b> from the state and the Centre; the palest squares are loans and other capital receipts. The coloured squares are what the city raises itself.</p>
+    <div class="chart" data-draw="city-rupee" data-source="cities" style="min-height:260px"></div>
+    <h3 id="city-ranked">All cities, ranked by how much of their income they raise themselves</h3>
+    <div class="seg" id="pft-city-group" data-draw="city-filter" role="group" aria-label="City size"></div>
+    <div class="legend" data-draw="city-legend" style="margin-top:var(--cds-gap-sm)"></div>
+    <div class="chart" data-draw="city-bars" data-source="cities" style="min-height:420px"></div>
+    <p class="read">Each bar is ₹100 of a city government's 2023-24 income; the number on the right is the part it raised itself. Click a city to see its grid above.</p>
+    <details class="full">
+    <summary>Full table: all 43 cities in the study</summary>
+    <div class="scroll">
+      <table class="score" data-source="cities" data-row-key="city">
+        <thead><tr>
+          <th data-field="city">City</th>
+          <th data-field="state" style="text-align:left">State</th>
+          <th data-field="budget_2025_26_cr">Budget 2025-26, ₹ crore</th>
+          <th data-field="income_per_person">Income per resident, 2023-24</th>
+          <th data-field="own_per_person">Raised itself, per resident</th>
+          <th data-field="own_share_pct">Raised itself, % of income</th>
+          <th data-field="property_tax_pct">Property tax, % of income</th>
+          <th data-field="grants_pct">Grants, % of income</th>
+        </tr></thead>
+        <tbody data-draw="city-table"></tbody>
+      </table>
+    </div>
+    </details>
+    <p class="muted flag">Source: Praja Foundation, <i>Fiscal Empowerment of City Governments</i> (May 2026), compiled from each city's budget documents; 2023-24 is the latest year of figures in its city tables. Income is total municipal receipts, including capital receipts. Delhi is the Municipal Corporation of Delhi; Bengaluru's figures are for the former BBMP. Srinagar, Gurugram, Imphal, Itanagar and Kohima had no usable 2023-24 figures. Gandhinagar's fees and charges more than doubled in 2023-24, so its rank may not last. For cities under 30 lakh people, property tax is worked out from the report's property-tax share of own revenue. Shillong and Gangtok show no separate property tax.</p>
+  </section>
+
   <details class="card" id="definitions">
     <summary>Definitions and data notes</summary>
     <dl>
@@ -371,7 +416,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       <dt>Per household and per person</dt><dd>RBI's average per panchayat divided by the state's rural households (or rural residents) per panchayat. Households and population are from the 2011 Census, the latest available; Andhra Pradesh and Telangana are split using Telangana's own 2011 figures. Panchayat counts are MoPR's (3 December 2025). This assumes RBI's sample is typical of all panchayats in the state.</dd>
       <dt>16th Finance Commission tests</dt><dd>From 2028-29 a Gram Panchayat qualifies for the performance grant if its own revenue is at least ₹1,200 per household a year and grows at least 2.5% a year (Report, Vol I, para 10.97). The basic grant already requires every panchayat's provisional and audited accounts to be online. The scorecard applies the own-revenue tests to state averages of money raised locally, and uses the share of panchayats in RBI's sample as a stand-in for the accounts condition.</dd>
       <dt>Unspent grants per panchayat</dt><dd>eGramSwaraj's unspent XV Finance Commission balance for the state's village panchayats at year end, divided by the number of Gram Panchayats.</dd>
-      <dt>Sources</dt><dd>Reserve Bank of India, Finances of Panchayati Raj Institutions (19 November 2026), Appendix I (receipts) and Appendix II (expenditure); Ministry of Panchayati Raj, eGramSwaraj XV Finance Commission receipt and expenditure report. RBI Table II.1 for panchayat counts and sample coverage; Census of India 2011 for rural population and households; 16th Finance Commission Report Vol I, chapter 10. State boundaries: DataMeet India community, CC BY 4.0 (simplified). Manipur, Meghalaya and Nagaland are not in RBI's panel.</dd>
+      <dt>Sources</dt><dd>Reserve Bank of India, Finances of Panchayati Raj Institutions (19 November 2026), Appendix I (receipts) and Appendix II (expenditure); Ministry of Panchayati Raj, eGramSwaraj XV Finance Commission receipt and expenditure report. RBI Table II.1 for panchayat counts and sample coverage; Census of India 2011 for rural population and households; 16th Finance Commission Report Vol I, chapter 10. State boundaries: DataMeet India community, CC BY 4.0 (simplified). Manipur, Meghalaya and Nagaland are not in RBI's panel. Cities: Praja Foundation, Fiscal Empowerment of City Governments Report 2026 (May 2026), city tables for 2023-24 and Annexure 3.4 (2025-26 budgets).</dd>
     </dl>
   </details>
 </div>
@@ -383,6 +428,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="page.js"></script>
 <script src="extra.js"></script>
 <script src="extra2.js"></script>
+<script src="extra3.js"></script>
 <script>window.dash._runAll();</script>
 </body>
 </html>
