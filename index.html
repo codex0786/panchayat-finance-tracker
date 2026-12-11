@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panchayat Finance Tracker: how India’s Gram Panchayats raise and spend money</title>
-<meta name="description" content="State-by-state tracker of Gram Panchayat finances: grants vs own revenue, unspent XV Finance Commission grants, and readiness for the 16th Finance Commission’s own-revenue rule. Data: RBI (Nov 2026), eGramSwaraj, MoPR, Census 2011.">
+<title>India Local Finance Tracker: how India’s panchayats and cities raise their money</title>
+<meta name="description" content="Village panchayats raise ₹3.8 of every ₹100 they receive; the typical city ₹35. Explore grants vs own revenue for 25 states and 43 cities, unspent Finance Commission grants and readiness for the 16th Finance Commission. Data: RBI, eGramSwaraj, Praja Foundation.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Panchayat Finance Tracker: how India’s Gram Panchayats raise and spend money">
-<meta property="og:description" content="State-by-state tracker of Gram Panchayat finances: grants vs own revenue, unspent XV Finance Commission grants, and readiness for the 16th Finance Commission’s own-revenue rule. Data: RBI (Nov 2026), eGramSwaraj, MoPR, Census 2011.">
+<meta property="og:title" content="India Local Finance Tracker: how India’s panchayats and cities raise their money">
+<meta property="og:description" content="Village panchayats raise ₹3.8 of every ₹100 they receive; the typical city ₹35. Explore grants vs own revenue for 25 states and 43 cities, unspent Finance Commission grants and readiness for the 16th Finance Commission. Data: RBI, eGramSwaraj, Praja Foundation.">
 <meta name="twitter:card" content="summary">
 <style>
 :root{
@@ -125,18 +125,72 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .pft #cities h3{margin-top:var(--cds-gap-lg)}
 .pft #cities .find-grid{margin:var(--cds-gap-md) 0}
 .pft #cities a.find{background:var(--color-bg)}
+.pft .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:var(--cds-gap-xl);align-items:center;padding-bottom:var(--cds-gap-lg);border-bottom:1px solid var(--color-border-line)}
+.pft .hero-copy{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
+.pft .hero h1{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.pft .hero-dek{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:60ch}
+.pft .hero-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(1.6rem,3.1vw,2.5rem);line-height:1.16;max-width:26ch;font-variant-numeric:tabular-nums;text-wrap:balance}
+.pft .hero-sub{margin-top:var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:62ch}
+.pft .hero-key{gap:var(--cds-gap-xs) var(--cds-gap-lg)}
+.pft .hero-key b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.pft .hero-grid{width:100%}
+@media (max-width:720px){.pft .hero{grid-template-columns:1fr}.pft .hero-grid{justify-self:start}}
+.pft .nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;align-items:center;margin:calc(var(--cds-gap-md) * -1) 0;padding:8px 0;background:color-mix(in oklab,var(--color-bg) 90%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--color-border-line);scrollbar-width:none}
+.pft .nav .grp{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:0 4px 0 14px;white-space:nowrap}
+.pft .nav .grp:first-child{padding-left:0}
+.pft .nav a{white-space:nowrap;text-decoration:none;color:var(--color-fg);font-size:var(--cds-font-size-caption);padding:5px 10px;border-radius:999px}
+.pft .nav a:hover{background:var(--color-panel)}
+.pft .nav a[aria-current]{background:var(--color-fg);color:var(--color-panel)}
+.pft .part{display:flex;flex-direction:column;gap:var(--cds-gap-xs);padding-top:var(--cds-gap-md);border-top:3px solid var(--color-fg);scroll-margin-top:56px}
+.pft .part h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title)}
+.pft section,.pft .card{scroll-margin-top:56px}
+.pft :focus-visible{outline:2px solid var(--color-fg);outline-offset:2px;border-radius:4px}
+.pft .maplegend > div{display:flex;align-items:center}
+.pft .maplegend .bin{cursor:pointer;border-radius:6px;padding:2px 6px;margin:0 -6px}
+.pft .maplegend .bin.on{background:var(--color-bg)}
+.pft .maplegend .n{margin-left:auto;padding-left:10px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.pft .rank li.on{background:var(--color-bg);box-shadow:inset 3px 0 0 var(--color-fg)}
+.pft table.parts tr.hl:hover td{background:var(--color-bg)}
+.pft rect.sq,.pft rect.seg{transition:opacity .15s}
+.pft .keys{margin-bottom:var(--cds-gap-sm)}
+.pft .keys .key{padding:2px 6px;border-radius:6px;margin-left:-6px}
+.pft .keys .key:hover,.pft .keys .key:focus{background:var(--color-bg)}
+.pft g.crow rect.hit{fill:transparent}
+.pft g.crow:hover rect.hit,.pft g.crow:focus rect.hit{fill:var(--color-bg)}
+.pft g.crow.sel rect.hit{fill:color-mix(in oklab,var(--color-fg) 8%,transparent)}
+.pft g.crow:focus{outline:none}
+.pft svg text.strong{font-weight:600}
+.pft table.score tr.sel th,.pft table.score tr.sel td{background:color-mix(in oklab,var(--color-fg) 6%,transparent)}
+.pft #city-rupee-anchor .ctl{flex-wrap:wrap}
+.pft #city-rupee-anchor .dash-select{max-width:100%}
+.pft .ctlrow{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-lg);align-items:center}
+@keyframes pft-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pft rect.seg{transform-box:fill-box;transform-origin:left center;animation:pft-grow .45s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pft rect.seg{animation:none}.pft rect.sq,.pft rect.seg{transition:none}}
 </style>
 </head>
 <body>
 <div id="dash-root">
 <div class="pft">
-  <header id="top">
-    <h1>Panchayat Finance Tracker: state benchmarks</h1>
+  <header id="top" class="hero">
+    <div class="hero-copy">
+      <h1>India Local Finance Tracker</h1>
+      <p class="hero-dek">How India’s village panchayats and city governments are funded, and how much of it they raise themselves.</p>
+      <div class="seg" id="pft-hero" data-draw="hero-toggle" role="group" aria-label="Whose ₹100 to show"></div>
+      <div class="hero-text" data-draw="hero-text" data-source="receipts" aria-live="polite">—</div>
+      <div class="legend hero-key" data-draw="hero-key"></div>
+    </div>
+    <div class="hero-grid" data-draw="hero-wf" data-source="receipts"></div>
+  </header>
+
+  <nav class="nav" data-draw="nav" aria-label="Sections"></nav>
+
+  <div class="part" id="villages">
+    <h2>Village panchayats</h2>
     <p class="lede" id="takeaway">In <span data-draw="t-period">—</span>, the average Gram Panchayat received <b data-draw="t-receipts">—</b> a year. Its own revenue was <b data-draw="t-osr">—</b> of that, and money it raised locally from taxes, fees and charges just <b data-draw="t-core">—</b>. The rest is grants.</p>
     <p class="muted" style="margin-top:var(--cds-gap-sm)">₹ per Gram Panchayat per year, from RBI's balanced panel of 2.25 lakh panchayats (85% of all). XV Finance Commission grant use from eGramSwaraj. State level only.</p>
     <p class="howto">Every figure is a state average per Gram Panchayat (village council). Hover over any chart for details, and click a state on the map or in a chart to open its profile.</p>
-    <nav class="nav" aria-label="Sections"><span class="muted">Jump to:</span><a href="#rupee">Where ₹100 comes from</a><a href="#map">Map</a><a href="#cities">Cities</a><a href="#readiness">16th Finance Commission readiness</a><a href="#idle">Unspent grants and interest</a><a href="#coverage">How complete the data is</a><a href="#profile">State profile</a></nav>
-  </header>
+  </div>
 
   <section id="findings" aria-label="Key findings">
     <div class="find-grid">
@@ -364,8 +418,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <p class="muted">A panchayat enters RBI's sample only if it reported receipts and spending in all three years, after the top and bottom 0.5% are dropped. So the share in the sample is the best available stand-in for how many panchayats keep usable accounts. eGramSwaraj's own books-closed report could not be downloaded for this version.</p>
   </section>
 
+  <div class="part" id="cities-part">
+    <h2>Cities</h2>
+    <p class="howto">City governments (municipal corporations) in 43 cities, from Praja Foundation’s study of their budgets.</p>
+  </div>
+
   <section class="card" id="cities" data-embeddable>
-    <h2>Cities: how municipal corporations earn their money</h2>
+    <h2>How municipal corporations earn their money</h2>
     <p class="lede">City governments lean on grants too, though less than panchayats. In 2023-24 the typical city raised <b data-draw="cy-own" data-source="cities">—</b> of every ₹100 itself, and property tax brought in just <b data-draw="cy-pt" data-source="cities">—</b>. In <b data-draw="cy-dep" data-source="cities">—</b> cities, state and central grants were worth more than everything the city raised on its own.</p>
     <div class="find-grid">
       <a class="find" href="#city-rupee-anchor"><div class="big" data-draw="cy-own-big" data-source="cities">—</div><p>of every ₹100 the <b>typical city</b> raises itself, from taxes, fees and charges (median of 38 cities).</p><span class="more">2023-24 · see one city's breakdown</span></a>
@@ -374,17 +433,17 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     </div>
     <div class="row" id="city-rupee-anchor">
       <h3>Where every ₹100 comes from: one city against the average</h3>
-      <div class="ctl"><label class="muted" for="pft-city">City</label><select class="dash-select" id="pft-city" data-draw="city-select" data-source="cities" aria-label="City to compare"></select></div>
+      <div class="ctl"><label class="muted" for="pft-city">City</label><select class="dash-select" id="pft-city" data-draw="city-select" data-source="cities" aria-label="City to show"></select><label class="muted" for="pft-city-b">against</label><select class="dash-select" id="pft-city-b" data-draw="city-select-b" data-source="cities" aria-label="Compare against"></select></div>
     </div>
     <p class="read">One square per rupee. <b>Grey is grants</b> from the state and the Centre; the palest squares are loans and other capital receipts. The coloured squares are what the city raises itself.</p>
     <div class="chart" data-draw="city-rupee" data-source="cities" style="min-height:260px"></div>
     <h3 id="city-ranked">All cities, ranked by how much of their income they raise themselves</h3>
-    <div class="seg" id="pft-city-group" data-draw="city-filter" role="group" aria-label="City size"></div>
-    <div class="legend" data-draw="city-legend" style="margin-top:var(--cds-gap-sm)"></div>
+    <div class="ctlrow"><div class="seg" id="pft-city-group" data-draw="city-filter" role="group" aria-label="City size"></div><div class="seg" id="pft-city-sort" data-draw="city-sort" role="group" aria-label="Sort by"></div></div>
     <div class="chart" data-draw="city-bars" data-source="cities" style="min-height:420px"></div>
-    <p class="read">Each bar is ₹100 of a city government's 2023-24 income; the number on the right is the part it raised itself. Click a city to see its grid above.</p>
+    <p class="read">Each bar is ₹100 of a city government's 2023-24 income; the number on the right is the measure you sorted by. Hover a colour in the key to pick out one source; click a city to see its grid above.</p>
     <details class="full">
     <summary>Full table: all 43 cities in the study</summary>
+    <div class="seg" id="pft-city-tsort" data-draw="city-table-sort" role="group" aria-label="Sort the table by" style="margin-bottom:var(--cds-gap-sm)"></div>
     <div class="scroll">
       <table class="score" data-source="cities" data-row-key="city">
         <thead><tr>
@@ -429,6 +488,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="extra.js"></script>
 <script src="extra2.js"></script>
 <script src="extra3.js"></script>
+<script src="extra4.js"></script>
 <script>window.dash._runAll();</script>
 </body>
 </html>

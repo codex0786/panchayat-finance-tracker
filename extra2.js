@@ -121,6 +121,9 @@
       const nm = document.createElement('span'); nm.className = 'pn'; nm.textContent = q.name;
       const ds = document.createElement('div'); ds.className = 'muted'; ds.textContent = q.desc;
       c0.append(sw, nm, ds);
+      tr.className = 'hl';
+      tr.addEventListener('mouseenter', () => el.querySelectorAll('rect.sq').forEach((x) => { x.style.opacity = x.classList.contains('g-' + q.key) ? 1 : 0.25; }));
+      tr.addEventListener('mouseleave', () => el.querySelectorAll('rect.sq').forEach((x) => { x.style.opacity = 1; }));
       [a, s].forEach((r) => {
         const c = tr.insertCell(); if (!r) { c.textContent = '—'; return; }
         const v = parts(r)[q.key];
@@ -205,14 +208,17 @@
       .on('mousemove', function (e, f) {
         const r = data.get(name(f));
         d3.select(this).raise().style('stroke', 'var(--color-fg)').style('stroke-width', 1.6);
+        if (P.mapHi !== name(f)) { P.mapHi = r ? name(f) : null; dash.draw('map-side'); }
         const lines = r ? [[m.btn, m.fmt(r[m.field])]] : [['', f.union_territory === 'yes' ? 'Union Territory: not in RBI’s panchayat data' : 'Not in RBI’s panchayat data']];
         if (r && r.status) lines.push(['16th FC readiness', r.status]);
         if (r && r.quality && r.quality !== 'clean') lines.push(['Data note', r.quality_note]);
         if (r) lines.push(['', 'Click to open the state profile']);
         tip.show(e, name(f), lines);
       })
-      .on('mouseleave', function () { d3.select(this).style('stroke', 'var(--color-panel)').style('stroke-width', 0.8); tip.hide(); })
+      .on('mouseleave', function () { d3.select(this).style('stroke', 'var(--color-panel)').style('stroke-width', 0.8); tip.hide(); if (P.mapHi) { P.mapHi = null; dash.draw('map-side'); } })
       .on('click', (e, f) => { if (data.has(name(f))) open(name(f)); });
+    svg.selectAll('path').style('opacity', (f) => { if (P.mapBin == null) return 1; const r = data.get(name(f)); return (r ? binOf(m, r[m.field]) : -1) === P.mapBin ? 1 : 0.2; });
+    if (P.mapHi) svg.selectAll('path').filter((f) => name(f) === P.mapHi).raise().style('stroke', 'var(--color-fg)').style('stroke-width', 2);
     [...el.children].forEach((c) => { if (!c.classList.contains('tip')) c.remove(); });
     el.prepend(svg.node());
     const cap = document.createElement('p'); cap.className = 'muted';
@@ -222,8 +228,15 @@
   dash.draw('map-side', (el) => {
     const m = METRICS[P.mapMetric]; const data = metricRows(m); if (!data) { el.textContent = '—'; return; }
     const legend = document.createElement('div'); legend.className = 'maplegend';
-    m.labels.forEach((l, i) => { const s = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'sw lg'; sw.style.background = shade(i); s.append(sw, l); legend.appendChild(s); });
-    const na = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'sw lg hatch'; na.append(sw, 'No data'); legend.appendChild(na);
+    const nIn = (i) => [...data.values()].filter((r) => binOf(m, r[m.field]) === i).length;
+    const binHover = (node, i) => {
+      node.tabIndex = 0; node.classList.add('bin'); if (P.mapBin === i) node.classList.add('on');
+      const on = () => { if (P.mapBin !== i) { P.mapBin = i; dash.draw('map'); node.classList.add('on'); } };
+      const off = () => { P.mapBin = null; dash.draw('map'); node.classList.remove('on'); };
+      node.addEventListener('mouseenter', on); node.addEventListener('focus', on); node.addEventListener('mouseleave', off); node.addEventListener('blur', off);
+    };
+    m.labels.forEach((l, i) => { const s = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'sw lg'; sw.style.background = shade(i); const c = document.createElement('span'); c.className = 'n'; const k = nIn(i); c.textContent = k + (k === 1 ? ' state' : ' states'); s.append(sw, l, c); binHover(s, i); legend.appendChild(s); });
+    const na = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'sw lg hatch'; na.append(sw, 'No data'); binHover(na, -1); legend.appendChild(na);
     const rows = [...data.values()].sort((a, b) => b[m.field] - a[m.field]);
     const list = (title, rs) => {
       const wrap = document.createElement('div'); const h = document.createElement('h3'); h.textContent = title;
@@ -233,7 +246,9 @@
         const n = document.createElement('span'); n.textContent = r.state;
         const v = document.createElement('b'); const txt = m.fmt(r[m.field]); const num = txt.replace(/[^0-9.,]/g, '');
         v.append(txt.slice(0, txt.indexOf(num)), mark(m.src, m.field, m.byYear ? { state: r.state, year: r.year } : { state: r.state }, num), txt.slice(txt.indexOf(num) + num.length));
-        li.append(n, v); li.addEventListener('click', () => open(r.state)); li.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(r.state); });
+        li.append(n, v); if (P.mapHi === r.state) li.classList.add('on');
+        li.addEventListener('mouseenter', () => { P.mapHi = r.state; dash.draw('map'); }); li.addEventListener('mouseleave', () => { P.mapHi = null; dash.draw('map'); });
+        li.addEventListener('click', () => open(r.state)); li.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(r.state); });
         ol.appendChild(li);
       });
       wrap.append(h, ol); return wrap;
