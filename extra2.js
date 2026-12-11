@@ -172,16 +172,15 @@
     const rows = d.data.filter((r) => r.state !== ALL && (!m.byYear || r.year === P.year) && r[m.field] != null);
     return new Map(rows.map((r) => [r.state, r]));
   }
-  function seg() {
-    const host = document.getElementById('pft-map-metric'); if (!host || host.childElementCount) return;
-    Object.entries(METRICS).forEach(([k, m]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = m.btn; b.dataset.k = k;
+  dash.draw('map-metric', (el) => {
+    el.replaceChildren(...Object.entries(METRICS).map(([k, m]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = m.btn;
       b.setAttribute('aria-pressed', String(k === P.mapMetric));
-      b.addEventListener('click', () => { P.mapMetric = k; host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k))); ['map', 'map-side', 'map-title', 'map-read'].forEach((n) => dash.draw(n)); });
-      host.appendChild(b);
-    });
-  }
-  dash.draw('map-title', (el) => { seg(); el.textContent = METRICS[P.mapMetric].title(); });
+      b.addEventListener('click', () => { P.mapMetric = k; ['map-metric', 'map', 'map-side', 'map-title', 'map-read'].forEach((n) => dash.draw(n)); });
+      return b;
+    }));
+  });
+  dash.draw('map-title', (el) => { el.textContent = METRICS[P.mapMetric].title(); });
   dash.draw('map-read', (el) => { el.textContent = METRICS[P.mapMetric].read; });
   dash.draw('map', (el) => {
     const m = METRICS[P.mapMetric]; const data = metricRows(m);
