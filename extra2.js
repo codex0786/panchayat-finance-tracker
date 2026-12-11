@@ -146,8 +146,6 @@
   });
 
   // ---------- 3. India map ----------
-  const NAME = { Kerala: 'Keralam' };                // map name -> RBI name
-  const UT = new Set(['Andaman & Nicobar', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu & Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry']);
   const METRICS = {
     osr: { btn: 'Own revenue share', src: 'receipts', field: 'osr_share_pct', byYear: true, cuts: [1, 3, 10, 30],
       labels: ['Under 1%', '1–3%', '3–10%', '10–30%', '30% or more'], fmt: (v) => f1(v) + '%',
@@ -187,32 +185,35 @@
   dash.draw('map-read', (el) => { el.textContent = METRICS[P.mapMetric].read; });
   dash.draw('map', (el) => {
     const m = METRICS[P.mapMetric]; const data = metricRows(m);
+    const g0 = dash.data('india-map');
+    if (pending(el, g0, 'the map')) return;
     if (!data) { el.textContent = '—'; return; }
-    if (!window.PFT_GEO || !window.topojson) { el.textContent = 'Map could not load.'; return; }
-    const geo = topojson.feature(window.PFT_GEO, window.PFT_GEO.objects.Admin2);
-    const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(W * 1.08, 640));
-    const proj = d3.geoMercator().fitExtent([[4, 4], [W - 4, H - 4]], geo); const path = d3.geoPath(proj);
+    const shapes = g0.data; if (!shapes.length) { el.textContent = 'Map could not load.'; return; }
+    const VW = shapes[0].vb_width, VH = shapes[0].vb_height;
+    let W = Math.max(280, el.clientWidth), H = Math.round(W * VH / VW);
+    if (H > 640) { H = 640; W = Math.round(H * VW / VH); }
     const tip = tipper(el);
-    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Map of India: ' + m.title() + '. The ranked lists beside it give the same values.');
-    const pat = svg.append('defs').append('pattern').attr('id', 'pft-hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
-    pat.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--color-panel)');
-    pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 1.2);
-    const g = svg.append('g');
-    g.selectAll('path').data(geo.features).join('path').attr('d', path)
-      .style('fill', (f) => { const r = data.get(NAME[f.properties.ST_NM] || f.properties.ST_NM); return r ? shade(binOf(m, r[m.field])) : 'url(#pft-hatch)'; })
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${VW} ${VH}`).attr('role', 'img').attr('aria-label', 'Map of India: ' + m.title() + '. The ranked lists beside it give the same values.');
+    const pat = svg.append('defs').append('pattern').attr('id', 'pft-hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 9).attr('height', 9).attr('patternTransform', 'rotate(45)');
+    pat.append('rect').attr('width', 9).attr('height', 9).style('fill', 'var(--color-panel)');
+    pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 9).style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 1.8);
+    const name = (f) => f.state;
+    svg.append('g').selectAll('path').data(shapes).join('path').attr('d', (f) => f.d)
+      .attr('vector-effect', 'non-scaling-stroke')
+      .style('fill', (f) => { const r = data.get(name(f)); return r ? shade(binOf(m, r[m.field])) : 'url(#pft-hatch)'; })
       .style('stroke', 'var(--color-panel)').style('stroke-width', 0.8).style('stroke-linejoin', 'round')
-      .style('cursor', (f) => (data.has(NAME[f.properties.ST_NM] || f.properties.ST_NM) ? 'pointer' : 'default'))
+      .style('cursor', (f) => (data.has(name(f)) ? 'pointer' : 'default'))
       .on('mousemove', function (e, f) {
-        const nm = NAME[f.properties.ST_NM] || f.properties.ST_NM; const r = data.get(nm);
+        const r = data.get(name(f));
         d3.select(this).raise().style('stroke', 'var(--color-fg)').style('stroke-width', 1.6);
-        const lines = r ? [[m.btn, m.fmt(r[m.field])]] : [['', UT.has(f.properties.ST_NM) ? 'Union Territory: not in RBI’s panchayat data' : 'Not in RBI’s panchayat data']];
+        const lines = r ? [[m.btn, m.fmt(r[m.field])]] : [['', f.union_territory === 'yes' ? 'Union Territory: not in RBI’s panchayat data' : 'Not in RBI’s panchayat data']];
         if (r && r.status) lines.push(['16th FC readiness', r.status]);
         if (r && r.quality && r.quality !== 'clean') lines.push(['Data note', r.quality_note]);
         if (r) lines.push(['', 'Click to open the state profile']);
-        tip.show(e, f.properties.ST_NM === 'Kerala' ? 'Keralam' : f.properties.ST_NM, lines);
+        tip.show(e, name(f), lines);
       })
       .on('mouseleave', function () { d3.select(this).style('stroke', 'var(--color-panel)').style('stroke-width', 0.8); tip.hide(); })
-      .on('click', (e, f) => { const nm = NAME[f.properties.ST_NM] || f.properties.ST_NM; if (data.has(nm)) open(nm); });
+      .on('click', (e, f) => { if (data.has(name(f))) open(name(f)); });
     [...el.children].forEach((c) => { if (!c.classList.contains('tip')) c.remove(); });
     el.prepend(svg.node());
     const cap = document.createElement('p'); cap.className = 'muted';

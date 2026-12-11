@@ -23,4 +23,4 @@ What it shows:
 The figures are state averages from RBI's balanced panel of 2.25 lakh panchayats. They are not figures for individual panchayats. Data as of 11 December 2026.
 
 ## Files
-Static site with no build step: `index.html`, `page.js` and `extra.js` (the charts), `data.js` (embedded data), `dash-shim.js`, and `d3.min.js` (D3 v7, ISC licence), `topo.js` (topojson-client, ISC licence), `geo.js` (state boundaries).
+Static site with no build step: `index.html`, `page.js` and `extra.js` (the charts), `data.js` (embedded data), `dash-shim.js`, and `d3.min.js` (D3 v7, ISC licence). The state outlines are pre-drawn SVG paths inside `data.js`.
