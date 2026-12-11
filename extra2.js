@@ -71,7 +71,7 @@
   const PARTS = [
     { key: 'core', name: 'Raised locally', desc: 'property tax, other local taxes, fees, rent and charges', col: () => dash.colors[0] },
     { key: 'interest', name: 'Interest earned', desc: 'mostly on grant money sitting in bank accounts', col: () => dash.colors[1] },
-    { key: 'other', name: 'Other receipts', desc: 'Panchayati Raj programme receipts and items RBI could not classify', col: () => dash.colors[2] },
+    { key: 'other', name: 'Other receipts', desc: 'Panchayati Raj programme receipts and items RBI could not classify', col: () => dash.colors[3] },
     { key: 'grants', name: 'Grants', desc: 'from the Centre (incl. Finance Commission), the state and others', col: () => 'var(--cds-chart-muted)' },
   ];
   function parts(r) {

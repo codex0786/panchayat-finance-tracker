@@ -6,7 +6,15 @@
   const whereOf = (o) => Object.entries(o).map(([k, v]) => enc(k) + '=' + enc(v)).join('&');
   const PCT = { osr_share_pct: 1, core_osr_share_pct: 1, grant_share_pct: 1, interest_share_of_osr_pct: 1, utilisation_pct: 1 };
   const fmt = (field, v) => (PCT[field] ? f1(v) + '%' : f1(v));
-  const color = (i) => (i === 7 ? 'var(--cds-chart-muted)' : i === 8 ? 'var(--cds-chart-reference)' : dash.colors[i % dash.colors.length]);
+  // Grants are greys (handed down); money a panchayat raises itself is violet and teal; interest and other are warm.
+  const color = (i) => [
+    'color-mix(in oklab, var(--cds-chart-muted) 72%, var(--color-fg))',
+    'var(--cds-chart-muted)',
+    'color-mix(in oklab, var(--cds-chart-muted) 50%, var(--color-panel))',
+    dash.colors[0], dash.colors[2], dash.colors[1], dash.colors[3],
+    'color-mix(in oklab, ' + dash.colors[1] + ' 40%, var(--color-panel))',
+    'var(--cds-chart-reference)',
+  ][i] || dash.colors[i % dash.colors.length];
   const YEARS = ['2022-23', '2023-24', '2024-25'];
   const XVY = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
   const prefersMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
@@ -108,6 +116,7 @@
   function selectState(s) {
     P.state = s;
     ['state-select', 'p-receipts', 'p-osr', 'p-core', 'p-tax', 'p-quality', 'p-trend', 'p-spend', 'p-xv', 'p-gps', 'p-cover', 'p-pp', 'p-hh', 'p-status'].forEach((n) => dash.draw(n));
+    if (window.PFTgo) { window.PFTgo('state'); return; }
     const p = document.getElementById('profile');
     if (p) p.scrollIntoView({ behavior: prefersMotion ? 'smooth' : 'auto', block: 'start' });
   }
@@ -290,7 +299,7 @@
       } else {
         const avail = r.opening + r.received;
         g.append('rect').attr('x', bx).attr('width', bw).attr('y', y(avail)).attr('height', y(0) - y(avail)).style('fill', color(8)).style('opacity', 0.45);
-        g.append('rect').attr('x', bx + bw * 0.2).attr('width', bw * 0.6).attr('y', y(r.spent)).attr('height', y(0) - y(r.spent)).style('fill', dash.colors[0])
+        g.append('rect').attr('x', bx + bw * 0.2).attr('width', bw * 0.6).attr('y', y(r.spent)).attr('height', y(0) - y(r.spent)).style('fill', dash.colors[2])
           .style('opacity', r.year === '2026-27' ? 0.5 : 1);
         g.append('text').attr('class', 'lbl').attr('x', bx + bw / 2).attr('y', y(Math.max(avail, r.spent)) - 5).attr('text-anchor', 'middle')
           .text(r.utilisation_pct == null ? '' : Math.round(r.utilisation_pct) + '%');

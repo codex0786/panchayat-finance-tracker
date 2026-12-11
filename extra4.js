@@ -14,7 +14,7 @@
   // Three buckets that mean the same thing for a panchayat and a city.
   const BUCKETS = [
     { key: 'own', name: 'Raised itself', col: () => dash.colors[0] },
-    { key: 'other', name: 'Interest, loans and other', col: () => 'color-mix(in oklab, var(--cds-chart-muted) 55%, var(--color-panel))' },
+    { key: 'other', name: 'Interest, loans and other', col: () => dash.colors[1] },
     { key: 'grants', name: 'Grants handed down', col: () => 'var(--cds-chart-muted)' },
   ];
   const OPTIONS = [['gp', 'Village panchayat'], ['city', 'Average city'], ['Mumbai', 'Mumbai']];
@@ -100,37 +100,60 @@
     }));
   });
 
-  // ---------- sticky section bar with the current section marked ----------
-  const SECTIONS = [
-    ['Villages', [['findings', 'Key findings'], ['rupee', '₹100 breakdown'], ['map', 'Map'], ['compare', 'Compare states'], ['profile', 'State profile'], ['readiness', 'Finance Commission test'], ['idle', 'Unspent grants'], ['coverage', 'Data gaps']]],
-    ['Cities', [['cities', 'How cities earn']]],
-  ];
-  P.navOn = P.navOn || 'findings';
-  dash.draw('nav', (el) => {
-    const parts = [];
-    SECTIONS.forEach(([grp, links]) => {
-      const g = document.createElement('span'); g.className = 'grp'; g.textContent = grp; parts.push(g);
-      links.forEach(([id, lab]) => {
-        const a = document.createElement('a'); a.href = '#' + id; a.textContent = lab;
-        if (P.navOn === id) a.setAttribute('aria-current', 'location');
-        parts.push(a);
-      });
-    });
-    el.replaceChildren(...parts);
-    const cur = el.querySelector('[aria-current]');
-    if (cur && el.scrollWidth > el.clientWidth) el.scrollTo({ left: cur.offsetLeft - 24, behavior: calm() ? 'auto' : 'smooth' });
+  // ---------- views: Home, Villages, Cities, Your state, About the data ----------
+  const root = () => document.querySelector('.pft');
+  const accents = () => document.querySelectorAll('.pft').forEach((el) => {
+    el.style.setProperty('--accent', dash.colors[0]); el.style.setProperty('--accent-2', dash.colors[1]); el.style.setProperty('--accent-3', dash.colors[2]);
   });
-  if ('IntersectionObserver' in window) {
-    const ids = SECTIONS.flatMap(([, l]) => l.map(([id]) => id));
-    const seen = new Map();
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
-      const vis = ids.filter((id) => seen.get(id) != null);
-      if (!vis.length) return;
-      const top = vis.reduce((a, b) => (Math.abs(seen.get(a)) <= Math.abs(seen.get(b)) ? a : b));
-      if (top !== P.navOn) { P.navOn = top; dash.draw('nav'); }
-    }, { rootMargin: '-15% 0px -70% 0px' });
-    const watch = () => ids.forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  accents();
+  const views = () => [...document.querySelectorAll('.pft .view')];
+  let current = 'home';
+  function show(id, scroll) {
+    const target = id ? document.getElementById(id) : null;
+    const view = target ? (target.classList.contains('view') ? target : target.closest('.view')) : document.getElementById('home');
+    if (!view) return;
+    const changed = view.id !== current || view.hidden;
+    current = view.id;
+    views().forEach((v) => { v.hidden = v !== view; });
+    document.querySelectorAll('.pft .tabs a').forEach((a) => { if (a.dataset.view === view.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    try { dash.setLink(target && target !== view ? target.id : view.id); } catch (e) { /* no link support */ }
+    if (changed && dash._runAll) dash._runAll();
+    if (!scroll) return;
+    const go = () => {
+      const el = target && target !== view ? target : root();
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    requestAnimationFrame(() => requestAnimationFrame(go));
   }
+  window.PFTgo = (id) => show(id, true);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('.pft a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    show(id, true);
+  });
+  const fromHash = () => { const h = decodeURIComponent((location.hash || '').slice(1)); show(h && document.getElementById(h) ? h : 'home', !!h); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else fromHash();
+  window.addEventListener('hashchange', fromHash);
+  // Print every view, then put the reader back where they were.
+  let before = null;
+  window.addEventListener('beforeprint', () => { if (before == null) before = current; views().forEach((v) => { v.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (before != null) { const b = before; before = null; show(b, false); } });
+
+  // ---------- home: pick a state ----------
+  dash.draw('home-state', (sel) => {
+    const d = dash.data('receipts');
+    if (d.status !== 'ok') { sel.replaceChildren(new Option('Loading states…', '')); return; }
+    const names = [...new Set(d.data.map((r) => r.state))].filter((n) => n !== 'All-India').sort();
+    sel.replaceChildren(...names.map((n) => new Option(n, n)));
+    sel.value = names.includes(P.state) ? P.state : names[0];
+  });
+  const openState = () => {
+    const sel = document.getElementById('pft-home-state');
+    if (sel && sel.value && window.PFTselect) window.PFTselect(sel.value);
+  };
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#pft-home-go')) openState(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'pft-home-state') { e.preventDefault(); openState(); } });
 })();
