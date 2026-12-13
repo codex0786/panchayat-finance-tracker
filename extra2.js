@@ -49,6 +49,11 @@
     const r = yearRow(d.data, ALL, AVG); if (!r) return;
     el.replaceChildren('₹', mark('receipts', 'core_osr_share_pct', { state: ALL, year: AVG }, f1(r.core_osr_share_pct)));
   });
+  dash.draw('f-osr', (el) => {
+    const d = dash.data('receipts'); if (pending(el, d, 'the data')) return;
+    const r = yearRow(d.data, ALL, AVG); if (!r) return;
+    el.replaceChildren('₹', mark('receipts', 'osr_share_pct', { state: ALL, year: AVG }, f1(r.osr_share_pct)));
+  });
   dash.draw('f-floor', (el) => {
     const d = dash.data('readiness'); if (pending(el, d, 'the data')) return;
     const st = d.data.filter((r) => r.state !== ALL);

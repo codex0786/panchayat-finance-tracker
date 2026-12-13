@@ -181,7 +181,18 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .pft .hero h1{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--accent)}
 .pft .hero-seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--color-panel)}
 @media (max-width:640px){.pft .hero{padding:var(--cds-gap-lg)}}
+.pft .dl-list{list-style:none;margin:var(--cds-gap-md) 0;padding:0;display:grid;gap:var(--cds-gap-xs)}
+.pft .dl-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--cds-gap-md);padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.pft .dl-list li:last-child{border-bottom:0}
+.pft .dl-list a{font-weight:var(--cds-font-weight-medium);color:var(--color-fg);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.pft .dl-list span{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pft .dl-steps{margin:var(--cds-gap-md) 0 0;padding-left:1.3em;display:grid;gap:var(--cds-gap-sm);line-height:1.5}
+.pft .pol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.pft .pol-item{border-left:4px solid var(--accent);padding:2px 0 2px var(--cds-gap-md)}
+.pft .pol-item h3{margin:0 0 4px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.pft .pol-item p{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.5}
 /* doors */
+.pft .home-note{margin:var(--cds-gap-md) 0 0;max-width:72ch;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
 .pft .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
 .pft .door{--d:var(--accent);position:relative;display:flex;flex-direction:column;gap:var(--cds-gap-sm);text-decoration:none;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:calc(var(--cds-radius) * 1.4);padding:var(--cds-pad-lg) var(--cds-pad-lg) var(--cds-pad-lg) calc(var(--cds-pad-lg) + 6px);overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
 .pft .door::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--d)}
@@ -240,6 +251,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       <a href="#villages" data-view="villages">Villages</a>
       <a href="#cities-view" data-view="cities-view">Cities</a>
       <a href="#state" data-view="state">Your state</a>
+      <a href="#policy" data-view="policy">Ideas</a>
       <a href="#about" data-view="about">About<span class="xs-hide"> the data</span></a>
     </nav>
   </div>
@@ -262,13 +274,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
         <a class="door d1" href="#villages">
           <span class="door-k">Village panchayats</span>
           <span class="door-big" data-draw="f-core" data-source="receipts">—</span>
-          <span class="door-t">of every ₹100 a village panchayat receives is raised locally. State by state, for 25 states.</span>
+          <span class="door-t">of every ₹100 a village panchayat receives is raised locally, or <b data-draw="f-osr" data-source="receipts">—</b> on RBI’s wider own-revenue measure. State by state, for 25 states.</span>
           <span class="door-cta">Explore villages</span>
         </a>
         <a class="door d2" href="#cities-view">
           <span class="door-k">Cities</span>
           <span class="door-big" data-draw="cy-own" data-source="cities">—</span>
-          <span class="door-t">of every ₹100 the typical city government raises itself. Compare 43 cities and their sources of income.</span>
+          <span class="door-t">of every ₹100 the typical city government raises itself, interest included. Compare the 38 cities with usable data and their sources of income.</span>
           <span class="door-cta">Explore cities</span>
         </a>
         <div class="door d3" id="door-state">
@@ -278,6 +290,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
           <button type="button" class="door-btn" id="pft-home-go">Open state profile</button>
         </div>
       </div>
+      <p class="home-note">Villages and cities are not measured the same way. The village figure leaves out interest and averages 2022-25; the city figure includes interest and covers 2023-24. RBI’s wider own-revenue measure, which adds interest and Panchayati Raj programme receipts, puts villages at <span data-draw="f-osr" data-source="receipts">—</span> of every ₹100, the closest match to the city figure.</p>
     </section>
 
     <section id="findings" aria-labelledby="findings-h">
@@ -484,6 +497,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <section class="card" id="cities" data-embeddable>
       <h2>How municipal corporations earn their money</h2>
       <p class="lede">City governments lean on grants too, though less than panchayats. In 2023-24 the typical city raised <b data-draw="cy-own" data-source="cities">—</b> of every ₹100 itself, and property tax brought in just <b data-draw="cy-pt" data-source="cities">—</b>. In <b data-draw="cy-dep" data-source="cities">—</b> cities, state and central grants were worth more than everything the city raised on its own.</p>
+      <p class="muted">Property tax is the obvious lever. <a href="#policy">See one proposal to raise it, tested against this data.</a></p>
       <div class="find-grid">
         <a class="find" href="#city-rupee-anchor"><div class="big" data-draw="cy-own-big" data-source="cities">—</div><p>of every ₹100 the <b>typical city</b> raises itself, from taxes, fees and charges (median of 38 cities).</p><span class="more">2023-24. See one city's breakdown</span></a>
         <a class="find" href="#city-rupee-anchor"><div class="big" data-draw="cy-pt-big" data-source="cities">—</div><p>of every ₹100 comes from <b>property tax</b>, the main local tax, in the typical city.</p><span class="more">2023-24 median</span></a>
@@ -568,6 +582,48 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <a class="next" href="#about"><span class="next-k">Next</span><span class="next-t">About the data</span><span class="next-s">Sources, coverage and definitions</span></a>
   </section>
 
+  <section class="view" id="policy" aria-label="Ideas" hidden>
+    <div class="part" id="policy-head">
+      <h2>Ideas: from stamp duty to a property tax that pays for the city</h2>
+      <p class="howto">One proposal in circulation, tested against the city data. Analysis, not a forecast or official policy.</p>
+    </div>
+    <section class="card" id="pol-proposal">
+      <h2>The proposal</h2>
+      <p class="lede">Abolish the stamp duty states charge when property is sold, and let local governments charge about 1% of a property’s value every year to pay for civic amenities.</p>
+      <p>Stamp duty is paid once, by the buyer, and typically runs 4–10% of the property’s value. It is set by states. A yearly property tax is paid by whoever holds the property and goes to the city or village that provides the roads, drains and water. Many economists prefer taxing holding to taxing moving, because a sale tax discourages sales and rewards under-reporting of prices. India’s property tax is small: roughly 0.15–0.2% of GDP, against about 1.1% across OECD countries.</p>
+    </section>
+    <section class="card" id="pol-data">
+      <h2>What the city data says</h2>
+      <p class="lede">In the <b data-draw="pol-n" data-source="cities">—</b> cities that report it separately, the typical city raised <b data-draw="pol-med-pp" data-source="cities">—</b> a year per resident from property tax, which is <b data-draw="cy-pt" data-source="cities">—</b> of every ₹100 it receives. In <b data-draw="pol-low" data-source="cities">—</b> of them it is under ₹10.</p>
+      <p>The gap between cities is the point. The typical city of over 30 lakh people raised <b data-draw="pol-big" data-source="cities">—</b> per resident, the typical city under 10 lakh <b data-draw="pol-small" data-source="cities">—</b>. A flat national rate would not close that gap on its own: cities with the highest property values would gain most.</p>
+      <div class="chart" data-draw="pol-pt" data-source="cities" style="min-height:330px"></div>
+      <p class="muted">Each dot is a city: property tax per resident, 2023-24. The line marks the median for its size group. Gangtok and Shillong are left out because the report does not show property tax separately. Source: Praja Foundation.</p>
+    </section>
+    <section class="card" id="pol-needs">
+      <h2>Five things the idea needs to get right</h2>
+      <div class="pol-grid">
+        <div class="pol-item"><h3>A swap, not a tax rise</h3><p>Stamp duty is paid once. If a property is sold every 15–20 years (an assumption), 4–10% works out to about 0.2–0.7% a year. A flat 1% would be a net increase, and on typical rental yields of 2–3% it would take a third to a half of the rent.</p></div>
+        <div class="pol-item"><h3>A tax base people trust</h3><p>The rate matters less than the roll. The World Bank points to undervaluation and incomplete property registers as the main reasons collections are low. A higher rate on a weak roll raises little.</p></div>
+        <div class="pol-item"><h3>A deal with the states</h3><p>Stamp duty and registration fees are about a tenth of states’ own tax revenue. States set both taxes, so they would need to agree, and to be compensated while local collections build up.</p></div>
+        <div class="pol-item"><h3>Equalisation</h3><p>Big cities would gain most. Smaller towns would need grants to keep up, or the gap in the chart above grows.</p></div>
+        <div class="pol-item"><h3>Villages are different</h3><p>Village panchayats raise only a few rupees in every ₹100 they receive, mostly from fees. A 1% tax on farmland is not workable. The idea fits built-up and fast-growing areas first.</p></div>
+      </div>
+    </section>
+    <section class="card" id="pol-path">
+      <h2>A phased path</h2>
+      <ol class="dl-steps">
+        <li><b>Rebuild the property roll.</b> Map every property, value it from sale prices, and update values every year.</li>
+        <li><b>Cut stamp duty in steps</b>, with the state compensated for what it loses through the State Finance Commission.</li>
+        <li><b>Raise the local property tax within a band</b>, starting well below 1% and weighted towards land value, which cannot be hidden or moved.</li>
+        <li><b>Credit people for stamp duty already paid</b>, net of the property tax they would have owed since buying, so recent buyers are not taxed twice.</li>
+        <li><b>Ring-fence and publish.</b> Earmark the money for civic works, report it openly, and give smaller towns equalising grants.</li>
+      </ol>
+      <p class="muted">Where reasonable people disagree: states may see this as giving up one of the few revenue levers left after GST, and a yearly tax on a home is visible and politically hard. Some economists would cut stamp duty rather than abolish it.</p>
+      <p class="muted">Sources: RBI, <a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=23692" rel="noopener">State Finances: A Study of Budgets</a>; World Bank, <a href="https://documents.worldbank.org/curated/en/852151587668989296/pdf/Property-Taxation-in-India-Issues-Impacting-Revenue-Performance-and-Suggestions-for-Reform.pdf" rel="noopener">Property Taxation in India</a>; CSEP, <a href="https://csep.org/working-paper/enhancing-property-tax/" rel="noopener">Enhancing Property Tax</a>; Alm, Annez and Modi, <a href="https://econpapers.repec.org/RePEc:wbk:wbrwps:3413" rel="noopener">Stamp Duties in Indian States</a>; Praja Foundation (2026).</p>
+    </section>
+    <a class="next" href="#about"><span class="next-k">Next</span><span class="next-t">About the data</span><span class="next-s">Sources, definitions and downloads</span></a>
+  </section>
+
   <section class="view" id="about" aria-label="About the data" hidden>
     <div class="part" id="about-head">
       <h2>About the data</h2>
@@ -584,6 +640,29 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       </div>
       <div class="chart" data-draw="v-chart" data-source="readiness" style="min-height:560px"></div>
       <p class="muted">A panchayat enters RBI's sample only if it reported receipts and spending in all three years, after the top and bottom 0.5% are dropped. So the share in the sample is the best available stand-in for how many panchayats keep usable accounts. eGramSwaraj's own books-closed report could not be downloaded for this version.</p>
+    </section>
+    <section class="card" id="download">
+      <h2>Download the data</h2>
+      <p class="lede">Every table behind this tracker, as CSV files, with a data dictionary that defines each field, its unit and its source.</p>
+      <ul class="dl-list">
+        <li><a href="data/village_receipts_by_state.csv" download>Village panchayat receipts by state</a><span>RBI, 2022-23 to 2024-25</span></li>
+        <li><a href="data/village_expenditure_by_state.csv" download>Village panchayat spending by state</a><span>RBI, 2022-23 to 2024-25</span></li>
+        <li><a href="data/village_xvfc_grants_by_state.csv" download>XV Finance Commission grants by state</a><span>eGramSwaraj, to 11 Dec 2026</span></li>
+        <li><a href="data/state_readiness.csv" download>State readiness for the 16th Finance Commission floor</a><span>Joined from the tables above</span></li>
+        <li><a href="data/city_finances.csv" download>City government revenue by city</a><span>Praja Foundation, 2023-24</span></li>
+        <li><a href="data/DATA_DICTIONARY.md" download>Data dictionary</a><span>Fields, units, sources, caveats (also as <a href="data/data_dictionary.csv" download>CSV</a>)</span></li>
+      </ul>
+      <p class="muted">Village figures are state averages, not individual panchayats. Please cite the original publishers: RBI, the Ministry of Panchayati Raj and Praja Foundation.</p>
+    </section>
+    <section class="card" id="stronger">
+      <h2>What would make this stronger</h2>
+      <ol class="dl-steps">
+        <li><b>Panchayat-level accounts.</b> Own revenue, grants and spending for each village panchayat, from eGramSwaraj books-closed data or a request to the Ministry of Panchayati Raj.</li>
+        <li><b>One definition of own revenue</b>, with and without interest, applied to villages and cities alike.</li>
+        <li><b>The same years</b> for villages and cities.</li>
+        <li><b>Audited accounts for every city</b>, including those with no usable figures today.</li>
+        <li><b>Open, versioned data</b> with the source, year and definition attached to every number.</li>
+      </ol>
     </section>
     <details class="card" id="definitions" open>
       <summary>Definitions and data notes</summary>

@@ -1,4 +1,4 @@
-# Panchayat Finance Tracker: state benchmarks
+# India Local Finance Tracker
 
 A state-by-state view of how India's Gram Panchayats are funded and how much they raise themselves.
 
@@ -28,3 +28,18 @@ Static site with no build step: `index.html`, `page.js` and `extra.js` (the char
 ## Cities
 
 The Cities section covers 43 city governments from Praja Foundation's *Fiscal Empowerment of City Governments Report 2026* (May 2026): how each one's 2023-24 income splits between property tax, other taxes, fees and charges, grants and loans, income per resident, and 2025-26 budget size. Code: `extra3.js`; data: the `cities` table in `data.js`.
+
+## Download the data
+
+The `data/` folder holds every table behind the tracker as CSV, plus a data dictionary (`DATA_DICTIONARY.md` and `data_dictionary.csv`) that defines each field, its unit and its source:
+
+- `village_receipts_by_state.csv`, `village_expenditure_by_state.csv` (RBI)
+- `village_xvfc_grants_by_state.csv` (eGramSwaraj)
+- `state_readiness.csv` (joined from the above, plus Census 2011 and panchayat counts)
+- `city_finances.csv` (Praja Foundation)
+
+Village figures are state averages, not individual panchayats. Villages and cities are measured on different bases and years; read the notes in the data dictionary before comparing them. Please cite the original publishers.
+
+## Ideas
+
+The Ideas view tests one policy proposal (replace state stamp duty with a yearly local property tax) against the city data. Code: `extra3.js`.

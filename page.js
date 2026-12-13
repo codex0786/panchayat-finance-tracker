@@ -272,7 +272,7 @@
     SPEND.forEach(([k], i) => {
       const y = i * (bh + gap), v = vals[i];
       svg.append('text').attr('class', 'lbl').attr('x', left - 8).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').text(k);
-      svg.append('rect').attr('x', left).attr('y', y).attr('height', bh).attr('rx', 2).attr('width', Math.max(1, x(v) - left)).style('fill', dash.colors[1]);
+      svg.append('rect').attr('x', left).attr('y', y).attr('height', bh).attr('rx', 2).attr('width', Math.max(1, x(v) - left)).style('fill', dash.colors[3]);
       svg.append('text').attr('x', x(v) + 4).attr('y', y + bh / 2 + 4).text('₹' + f1(v / 1e5) + 'L · ' + f1(100 * v / r.total_expenditure) + '%');
     });
   });

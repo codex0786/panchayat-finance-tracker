@@ -93,7 +93,7 @@
   dash.draw('cy-own', cyOwn); dash.draw('cy-own-big', cyOwn);
   const cyPt = (el) => {
     const d = dash.data('cities'); if (pending(el, d)) return;
-    el.textContent = '₹' + f1(d3.median(withData(d.data), (r) => r.property_tax_pct));
+    el.textContent = '₹' + f1(d3.median(withData(d.data).filter((r) => !r.note), (r) => r.property_tax_pct));
   };
   dash.draw('cy-pt', cyPt); dash.draw('cy-pt-big', cyPt);
   dash.draw('cy-dep', (el) => {
@@ -240,5 +240,57 @@
       td(mark('grants_pct', r.city, f1(r.grants_pct)), '%');
       return tr;
     }));
+  });
+
+  // ---------- Ideas: property tax across cities ----------
+  const PGROUPS = [['Over 30 lakh people', 'Over 30 lakh'], ['10 to 30 lakh people', '10–30 lakh'], ['Under 10 lakh people', 'Under 10 lakh']];
+  const reporting = (d) => withData(d.data).filter((r) => !r.note);
+  const med = (rows) => d3.median(rows, (r) => r.property_tax_per_person);
+  dash.draw('pol-n', (el) => { const d = dash.data('cities'); if (pending(el, d)) return; el.textContent = reporting(d).length; });
+  dash.draw('pol-med-pp', (el) => { const d = dash.data('cities'); if (pending(el, d)) return; el.textContent = '₹' + f0(Math.round(med(reporting(d)))); });
+  dash.draw('pol-low', (el) => { const d = dash.data('cities'); if (pending(el, d)) return; el.textContent = reporting(d).filter((r) => r.property_tax_pct < 10).length; });
+  dash.draw('pol-big', (el) => { const d = dash.data('cities'); if (pending(el, d)) return; el.textContent = '₹' + f0(Math.round(med(reporting(d).filter((r) => r.size_group === PGROUPS[0][0])))); });
+  dash.draw('pol-small', (el) => { const d = dash.data('cities'); if (pending(el, d)) return; el.textContent = '₹' + f0(Math.round(med(reporting(d).filter((r) => r.size_group === PGROUPS[2][0])))); });
+  dash.draw('pol-pt', (el) => {
+    const d = dash.data('cities'); if (pending(el, d)) return;
+    const rows = reporting(d);
+    const tip = tipper(el); [...el.children].forEach((x) => { if (!x.classList.contains('tip')) x.remove(); });
+    const W = Math.max(300, el.clientWidth), narrow = W < 560, left = narrow ? 8 : 112, right = 16, top = 28, rowH = narrow ? 110 : 100;
+    const gl = narrow ? 14 : 0;                                   // on narrow screens the group name sits above its dots
+    const H = top + PGROUPS.length * rowH + 8;
+    const maxV = d3.max(rows, (r) => r.property_tax_per_person);
+    const x = d3.scaleLinear().domain([0, Math.ceil(maxV / 1000) * 1000]).range([left, W - right]);
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Property tax per resident by city, 2023-24. ' + PGROUPS.map(([k, lab]) => lab + ': median ₹' + f0(Math.round(med(rows.filter((r) => r.size_group === k))))).join('; ') + '.');
+    const ticks = x.ticks(narrow ? 3 : 5);
+    ticks.forEach((v) => {
+      svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', top - 6).attr('y2', H - 6).style('stroke', 'var(--color-border-line)');
+      svg.append('text').attr('x', x(v)).attr('y', top - 12).attr('text-anchor', v === 0 ? 'start' : 'middle').attr('class', 'axis-t').text('₹' + f0(v));
+    });
+    PGROUPS.forEach(([key, lab], gi) => {
+      const g = rows.filter((r) => r.size_group === key).sort((a, b) => a.property_tax_per_person - b.property_tax_per_person);
+      const y0 = top + gi * rowH, base = y0 + rowH - 18, m = med(g);
+      svg.append('text').attr('x', narrow ? left : 0).attr('y', narrow ? y0 + 6 : base - 6).attr('class', 'axis-t').style('font-weight', 600).text(lab + ' (' + g.length + ')');
+      svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', base + 4).attr('y2', base + 4).style('stroke', 'var(--color-border-line)');
+      const placed = [];
+      g.forEach((r) => {
+        const cx = x(r.property_tax_per_person); let lvl = 0;
+        while (placed.some((q) => q.l === lvl && Math.abs(q.x - cx) < 11)) lvl++;
+        placed.push({ x: cx, l: lvl });
+        const cy = base - 6 - lvl * 11 + gl * 0;
+        svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 5).attr('class', 'pt-dot').style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+          .on('mousemove', (e) => tip.show(e, r.city + ', ' + r.state, ['₹' + f0(r.property_tax_per_person) + ' property tax per resident a year', f1(r.property_tax_pct) + ' of every ₹100 the city receives']))
+          .on('mouseleave', () => tip.hide());
+      });
+      const top1 = g[g.length - 1];
+      if (top1) {
+        const lx = x(top1.property_tax_per_person), flip = lx > W - 120;
+        const lvl = placed[placed.length - 1].l;
+        svg.append('text').attr('x', flip ? lx + 4 : lx - 4).attr('y', base - 6 - lvl * 11 - 10).attr('text-anchor', flip ? 'end' : 'start').attr('class', 'axis-t').text(top1.city);
+      }
+      svg.append('line').attr('x1', x(m)).attr('x2', x(m)).attr('y1', y0 + (narrow ? 14 : 4)).attr('y2', base + 4).style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+      svg.append('text').attr('x', x(m) + 5).attr('y', y0 + (narrow ? 24 : 14)).attr('class', 'axis-t').text('median ₹' + f0(Math.round(m)));
+    });
+    el.insertBefore(svg.node(), el.firstChild);
   });
 })();
