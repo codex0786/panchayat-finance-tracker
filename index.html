@@ -437,7 +437,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
       </div>
       <p class="muted">Green: passes the check. The four checks are the ₹1,200 floor and the 2.5% growth rule, both on money raised locally, own tax reported to eGramSwaraj in all three years, and at least 90% of panchayats in RBI's sample (a stand-in for the Commission's entry condition that every panchayat's accounts be online). Click a state to open its profile.</p>
       </details>
-      <p class="muted flag">How to read this: these are state averages, so a state can pass while many of its panchayats fail. Households are from the 2011 Census; there are more today, so per-household figures are likely overstated. A zero often means taxes are not reported to eGramSwaraj, not that none are collected (Karnataka and Keralam keep their own systems). The Commission counts own revenue "from all streams", so interest may count; the stricter measure is used here, with the looser one alongside.</p>
+      <p class="muted flag">How to read this: these are state averages, so a state can pass while many of its panchayats fail. Households are from the 2011 Census; there are more today, so per-household figures are likely overstated. A zero often means taxes are not reported to eGramSwaraj, not that none are collected (Karnataka and Keralam keep their own systems; see the note on Kerala under About). The Commission counts own revenue "from all streams", so interest may count; the stricter measure is used here, with the looser one alongside.</p>
     </section>
     <section class="card" id="idle" data-embeddable>
       <h2>Unspent grant money and the interest it earns</h2>
@@ -650,9 +650,15 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
         <li><a href="data/village_xvfc_grants_by_state.csv" download>XV Finance Commission grants by state</a><span>eGramSwaraj, to 11 Dec 2026</span></li>
         <li><a href="data/state_readiness.csv" download>State readiness for the 16th Finance Commission floor</a><span>Joined from the tables above</span></li>
         <li><a href="data/city_finances.csv" download>City government revenue by city</a><span>Praja Foundation, 2023-24</span></li>
+        <li><a href="data/kerala_pilot_2024-25.csv" download>Kerala panchayat accounts, 38 panchayats</a><span>Published annual statements, 2024-25 (<a href="data/KERALA_PILOT_NOTE.md" download>method</a>)</span></li>
         <li><a href="data/DATA_DICTIONARY.md" download>Data dictionary</a><span>Fields, units, sources, caveats (also as <a href="data/data_dictionary.csv" download>CSV</a>)</span></li>
       </ul>
       <p class="muted">Village figures are state averages, not individual panchayats. Please cite the original publishers: RBI, the Ministry of Panchayati Raj and Praja Foundation.</p>
+    </section>
+    <section class="card" id="kerala-note">
+      <h2>A caution on Kerala</h2>
+      <p>RBI’s figure for Kerala comes from what its panchayats upload to eGramSwaraj: about ₹77.5 lakh of receipts each, with no own tax. Kerala panchayats also publish full annual accounts. In 38 of them for 2024-25, the middle panchayat had about ₹20 crore of income and about ₹72 lakh of tax. Property tax was about three-quarters of the tax. Own revenue was about 6% of income, and grants were over 90%.</p>
+      <p>So read Kerala’s village figures here, and the all-India totals that include them, as understated. Thirty-eight of about 941 panchayats is a sample picked from what could be found online, not a state figure, and Kerala’s published accounts are on an accrual basis while eGramSwaraj records cash receipts. <a href="data/kerala_pilot_2024-25.csv" download>The 38 rows</a> and <a href="data/KERALA_PILOT_NOTE.md" download>the method</a> are in the downloads above.</p>
     </section>
     <section class="card" id="stronger">
       <h2>What would make this stronger</h2>
