@@ -1,0 +1,27 @@
+﻿state,gp_count,rbi_coverage_pct,rural_pop_lakh,rural_hh_lakh,hh_per_gp,osr_per_hh,core_per_hh,floor_status,core_growth_pct,own_tax_years,receipts_per_person,osr_per_person,state_receipts_cr,state_osr_cr,interest_per_gp_lakh,interest_share_of_osr_pct,xv_unspent_2425_cr,xv_unspent_per_gp_lakh,xv_unspent_2526_cr,xv_util_2526_pct,checks_passed,status,check_floor,check_growth,check_tax,check_cover,small_sample
+Maharashtra,27955,94.2,615.4,132.1,473.0,1888.0,911.0,Only counting interest,2.5,3,1160.0,391.0,7138.0,2406.0,1.26,14.1,4959.6,17.74,6664.9,36.4,3,Within reach,no,yes,yes,yes,no
+Andhra Pradesh,13328,82.5,349.1,88.3,662.0,697.0,463.0,Below,-18.8,3,516.0,196.0,1802.0,684.0,0.0,0.0,1309.6,9.83,1232.5,56.1,1,Far off,no,no,yes,no,no
+Telangana,12994,84.8,213.9,54.1,416.0,388.0,220.0,Below,-16.4,3,719.0,120.0,1539.0,257.0,0.0,0.1,131.6,1.01,1040.5,37.3,1,Far off,no,no,yes,no,no
+Chhattisgarh,11709,97.3,196.0,43.7,373.0,289.0,64.0,Below,20.4,3,1142.0,65.0,2238.0,127.0,0.33,30.9,847.1,7.23,1052.8,44.1,3,Little or none reported,no,yes,yes,yes,no
+Tamil Nadu,12525,93.3,371.9,95.3,761.0,209.0,43.0,Below,-66.3,3,983.0,119.0,3657.0,441.0,0.29,18.3,3008.2,24.02,3131.3,33.6,2,Little or none reported,no,no,yes,yes,no
+Himachal Pradesh,3615,97.5,61.7,13.1,363.0,811.0,33.0,Below,-5.0,3,1373.0,182.0,847.0,113.0,0.84,28.5,716.7,19.83,673.4,36.9,2,Little or none reported,no,no,yes,yes,no
+Odisha,6794,96.5,349.5,80.9,1191.0,210.0,17.0,Below,-17.7,3,859.0,48.0,3002.0,167.0,1.16,46.4,2476.8,36.46,2451.8,34.7,2,Little or none reported,no,no,yes,yes,no
+Sikkim,199,88.9,4.5,0.9,469.0,702.0,13.0,Below,33.0,3,1902.0,172.0,86.0,8.0,1.03,31.3,52.9,26.58,64.6,29.2,2,Little or none reported,no,yes,yes,no,no
+Tripura,1194,98.3,27.1,6.2,516.0,118.0,10.0,Below,73.9,3,637.0,28.0,173.0,8.0,0.41,67.4,75.2,6.3,49.9,77.4,3,Little or none reported,no,yes,yes,yes,no
+Haryana,6227,51.3,165.3,30.4,489.0,650.0,9.0,Below,-48.3,3,665.0,78.0,1099.0,129.0,2.35,73.9,1402.4,22.52,1329.4,43.1,1,Little or none reported,no,no,yes,no,yes
+Uttarakhand,7820,96.3,70.2,14.3,182.0,152.0,7.0,Below,,0,944.0,26.0,662.0,18.0,0.26,95.3,334.3,4.27,459.2,24.9,1,Little or none reported,no,no,no,yes,no
+Punjab,13238,50.9,173.2,33.6,254.0,98.0,5.0,Below,-85.6,3,702.0,37.0,1216.0,64.0,0.24,95.4,1266.3,9.57,1310.4,56.1,1,Little or none reported,no,no,yes,no,yes
+Uttar Pradesh,57691,99.2,1551.1,256.9,445.0,301.0,1.0,Below,,1,756.0,38.0,11729.0,594.0,1.34,99.7,1353.5,2.35,2091.8,68.8,1,Little or none reported,no,no,no,yes,no
+Goa,191,11.5,5.6,1.3,671.0,2636.0,0.0,Only counting interest,,0,591.0,322.0,33.0,18.0,17.69,100.0,77.4,40.52,117.2,15.8,0,Little or none reported,no,no,no,no,yes
+Arunachal Pradesh,2108,0.5,10.6,2.0,95.0,228.0,0.0,Below,,0,794.0,35.0,84.0,4.0,0.22,100.0,26.3,1.25,42.1,56.1,0,Little or none reported,no,no,no,no,yes
+Gujarat,14677,82.3,346.7,67.7,462.0,86.0,0.0,Below,,0,676.0,15.0,2345.0,51.0,0.4,100.0,3139.8,21.39,3692.2,32.3,0,Little or none reported,no,no,no,no,no
+Assam,2770,77.0,267.8,54.2,1957.0,58.0,0.0,Below,-44.9,3,318.0,12.0,853.0,33.0,1.08,95.9,1014.8,36.64,1913.6,21.6,1,Little or none reported,no,no,yes,no,no
+Keralam,941,72.3,174.7,41.5,4410.0,58.0,0.0,Below,,0,418.0,10.0,729.0,18.0,2.54,100.0,1165.7,123.88,984.7,40.4,0,Little or none reported,no,no,no,no,no
+Jharkhand,4345,99.4,250.4,47.3,1088.0,22.0,0.0,Below,,0,328.0,5.0,821.0,13.0,0.24,100.0,478.4,11.01,1052.5,30.6,1,Little or none reported,no,no,no,yes,no
+Karnataka,5951,98.7,375.5,79.5,1335.0,22.0,0.0,Below,,0,563.0,4.0,2113.0,17.0,0.29,99.8,2452.6,41.21,2164.7,46.9,1,Little or none reported,no,no,no,yes,no
+Rajasthan,11229,89.6,515.4,94.9,846.0,21.0,0.0,Below,,1,484.0,3.0,2493.0,14.0,0.17,100.0,4009.7,35.71,3951.3,36.2,0,Little or none reported,no,no,no,no,no
+West Bengal,3339,86.9,622.1,138.1,4137.0,21.0,0.0,Below,,0,427.0,7.0,2655.0,41.0,0.89,100.0,1459.3,43.7,926.4,70.9,0,Little or none reported,no,no,no,no,no
+Mizoram,844,64.6,5.3,1.1,125.0,17.0,0.0,Below,,0,1013.0,3.0,54.0,0.0,0.02,100.0,11.4,1.35,89.5,66.0,0,Little or none reported,no,no,no,no,no
+Bihar,8054,96.6,920.7,168.6,2094.0,16.0,0.0,Below,,0,274.0,4.0,2527.0,36.0,0.32,100.0,1349.7,16.76,1876.9,60.6,1,Little or none reported,no,no,no,yes,no
+Madhya Pradesh,23011,93.3,525.4,110.8,482.0,15.0,0.0,Below,,1,507.0,4.0,2666.0,23.0,0.07,99.8,2897.7,12.59,5884.9,28.6,1,Little or none reported,no,no,no,yes,no
+All-India,252749,89.2,8169.2,1656.7,655.0,321.0,112.0,Below,-12.3,3,659.0,66.0,53876.0,5371.0,0.71,33.7,36024.4,13.64,44254.5,42.8,1,Far off,no,no,yes,no,no
