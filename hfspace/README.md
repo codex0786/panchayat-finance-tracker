@@ -6,7 +6,7 @@ colorTo: green
 sdk: gradio
 app_file: app.py
 pinned: false
-short_description: Query India's panchayat and city finance data, as an MCP server
+short_description: India panchayat and city finance data, via MCP
 ---
 
 # India Local Finance Data
