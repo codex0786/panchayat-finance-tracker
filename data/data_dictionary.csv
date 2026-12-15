@@ -1,4 +1,4 @@
-file,field,unit,definition
+﻿file,field,unit,definition
 village_receipts_by_state.csv,state,text,"State name, or All-India for the total across the states in the RBI panel. Keralam is Kerala."
 village_receipts_by_state.csv,year,text,"Financial year (2022-23 to 2024-25; 2024-25 is provisional). ""2022-25 (3-yr)"" is the pooled row: per-panchayat amounts are the mean of the three years and shares are computed from the three-year sums."
 village_receipts_by_state.csv,total_receipts,rupees per panchayat,All receipts of the average village (Gram) panchayat in the RBI balanced panel.
@@ -136,3 +136,25 @@ odisha_panchayat_own_revenue_state_series.csv,total_own_revenue_lakh,lakh rupees
 odisha_panchayat_own_revenue_state_series.csv,gram_panchayats,count,"Current number of gram panchayats (6,794), used for every year."
 odisha_panchayat_own_revenue_state_series.csv,own_revenue_per_gp_rupees,rupees,"Total own revenue divided by 6,794, rounded to the nearest 100."
 odisha_panchayat_own_revenue_state_series.csv,tax_share_pct,percent,Tax as a share of total own revenue.
+andhra_pradesh_panchayat_finances_state_series.csv,year,text,"Financial year, 2019-20 to 2023-24."
+andhra_pradesh_panchayat_finances_state_series.csv,state,text,Andhra Pradesh.
+andhra_pradesh_panchayat_finances_state_series.csv,gram_panchayats,count,"Number of gram panchayats in the state (13,325, from Table 7.1 of the report); all are covered, not a sample."
+andhra_pradesh_panchayat_finances_state_series.csv,property_tax_demand_crore,Rs crore,"Property-tax demand of all gram panchayats together (Table 7.9). Includes house tax, water, drainage and street lighting charges, library, sports and fire cess."
+andhra_pradesh_panchayat_finances_state_series.csv,property_tax_collection_crore,Rs crore,Property-tax collection (Table 7.9).
+andhra_pradesh_panchayat_finances_state_series.csv,collection_as_percent_of_demand,percent,"Collection divided by demand, as printed in the report; checked against the two columns."
+andhra_pradesh_panchayat_finances_state_series.csv,total_receipts_crore,Rs crore,Total receipts of gram panchayats (Table 7.7). The listed components do not sum to this in every year; other receipts are not shown.
+andhra_pradesh_panchayat_finances_state_series.csv,tax_revenue_crore,Rs crore,Own tax revenue (Tables 7.7 and 7.8). House tax is about 90 percent of it.
+andhra_pradesh_panchayat_finances_state_series.csv,non_tax_revenue_crore,Rs crore,Own non-tax revenue (Table 7.7). Table 7.10 gives 227 for 2019-20 where Table 7.7 gives 229.
+andhra_pradesh_panchayat_finances_state_series.csv,grants_state_crore,Rs crore,Grants from the State Government (Table 7.7).
+andhra_pradesh_panchayat_finances_state_series.csv,grants_cfc_crore,Rs crore,Grants from the Central Finance Commission (Table 7.7).
+andhra_pradesh_panchayat_finances_state_series.csv,receipts_under_css_crore,Rs crore,Receipts under centrally sponsored schemes (Table 7.7).
+andhra_pradesh_panchayat_finances_state_series.csv,source,text,Table and publisher.
+andhra_pradesh_panchayat_finances_state_series.csv,note,text,Caveats for the row.
+andhra_pradesh_osr_2025-26_top_districts_press.csv,year,text,"Financial year, 2025-26."
+andhra_pradesh_osr_2025-26_top_districts_press.csv,state,text,Andhra Pradesh.
+andhra_pradesh_osr_2025-26_top_districts_press.csv,district,text,District named in the newspaper report as a top performer.
+andhra_pradesh_osr_2025-26_top_districts_press.csv,osr_demand_crore,Rs crore,Own-source-revenue demand reported for the district (tax and non-tax).
+andhra_pradesh_osr_2025-26_top_districts_press.csv,osr_collection_crore,Rs crore,Own-source-revenue collection reported for the district.
+andhra_pradesh_osr_2025-26_top_districts_press.csv,collection_as_percent_of_demand,percent,"Collection divided by demand, computed here and rounded to one decimal."
+andhra_pradesh_osr_2025-26_top_districts_press.csv,source,text,Newspaper and date.
+andhra_pradesh_osr_2025-26_top_districts_press.csv,note,text,Secondary source; five districts only.
