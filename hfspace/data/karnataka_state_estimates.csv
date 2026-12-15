@@ -1,3 +1,0 @@
-year,state,gram_panchayats_total,gram_panchayats_sampled,est_total_demand_crore,demand_standard_error_crore,est_arrears_crore,est_current_year_demand_crore,est_collection_crore,collection_standard_error_crore,collection_as_share_of_total_demand,note
-2024-25,Karnataka,5933,989,3942,172,2478,1464,1111,48,0.282,"Fresh 1-in-6 systematic sample (every sixth panchayat in the portal's district, taluk, name order), 989 panchayats, pulled Dec 2026"
-2025-26,Karnataka,5933,989,4276,203,2806,1470,1237,56,0.289,"1-in-6 systematic sample of 989 panchayats; the same sampling rule, drawn separately; pulled Dec 2026"
