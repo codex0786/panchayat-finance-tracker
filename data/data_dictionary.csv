@@ -1,4 +1,4 @@
-﻿file,field,unit,definition
+file,field,unit,definition
 village_receipts_by_state.csv,state,text,"State name, or All-India for the total across the states in the RBI panel. Keralam is Kerala."
 village_receipts_by_state.csv,year,text,"Financial year (2022-23 to 2024-25; 2024-25 is provisional). ""2022-25 (3-yr)"" is the pooled row: per-panchayat amounts are the mean of the three years and shares are computed from the three-year sums."
 village_receipts_by_state.csv,total_receipts,rupees per panchayat,All receipts of the average village (Gram) panchayat in the RBI balanced panel.
@@ -100,3 +100,39 @@ city_finances.csv,property_tax_per_person,rupees per resident a year,Property ta
 city_finances.csv,tax_per_person,rupees per resident a year,All taxes per resident.
 city_finances.csv,fees_per_person,rupees per resident a year,Non-tax revenue per resident.
 city_finances.csv,note,text,Present only where the report does not show property tax separately.
+karnataka_collection_by_district.csv,year,text,"Financial year of the sample: 2024-25 or 2025-26. The two samples are drawn separately, so they are not the same panchayats."
+karnataka_collection_by_district.csv,district_code,code,Karnataka district code from the Panchamitra portal (1501 to 1531).
+karnataka_collection_by_district.csv,district,text,District name. Bengaluru South is the Ramanagara area.
+karnataka_collection_by_district.csv,gram_panchayats_total,count,Gram panchayats in the district in the portal directory.
+karnataka_collection_by_district.csv,gram_panchayats_sampled,count,Panchayats read for the district in that year.
+karnataka_collection_by_district.csv,mean_collection_per_gp_lakh,lakh rupees,Mean property-related collection per panchayat in the sample. Includes arrears recovered.
+karnataka_collection_by_district.csv,median_collection_per_gp_lakh,lakh rupees,Median of the same.
+karnataka_collection_by_district.csv,mean_total_demand_per_gp_lakh,lakh rupees,Mean total demand (arrears plus current-year demand) per panchayat.
+karnataka_collection_by_district.csv,mean_current_year_demand_per_gp_lakh,lakh rupees,Mean current-year demand per panchayat.
+karnataka_collection_by_district.csv,collection_as_share_of_total_demand,ratio,Mean collection divided by mean total demand (0 to 1). Not the same as the average of panchayat-level ratios.
+karnataka_gp_property_collection_2024-25_sample.csv,district_code,code,District code from the portal listing.
+karnataka_gp_property_collection_2024-25_sample.csv,district,text,District name.
+karnataka_gp_property_collection_2024-25_sample.csv,taluk,text,Taluk (block) name from the portal.
+karnataka_gp_property_collection_2024-25_sample.csv,gram_panchayat,text,"Gram panchayat name from the portal, English."
+karnataka_gp_property_collection_2024-25_sample.csv,gp_code,code,"Portal code: district (4 digits), taluk (3), panchayat (3). The first four digits can differ from district_code where panchayats moved to a new district."
+karnataka_gp_property_collection_2024-25_sample.csv,villages,count,Villages reported under the panchayat.
+karnataka_gp_property_collection_2024-25_sample.csv,properties,count,Properties reported.
+karnataka_gp_property_collection_2024-25_sample.csv,total_demand_lakh,lakh rupees,"Arrears plus current-year demand, summed over the panchayat's villages."
+karnataka_gp_property_collection_2024-25_sample.csv,arrears_lakh,lakh rupees,"Arrears brought forward. 12 panchayats have a negative value, left as published."
+karnataka_gp_property_collection_2024-25_sample.csv,current_year_demand_lakh,lakh rupees,Demand raised for 2024-25.
+karnataka_gp_property_collection_2024-25_sample.csv,collection_lakh,lakh rupees,"Total collected in 2024-25, including arrears recovered."
+karnataka_state_estimates.csv,year,text,Financial year.
+karnataka_state_estimates.csv,est_total_demand_crore,crore rupees,State total demand: sum over districts of panchayats times sample mean.
+karnataka_state_estimates.csv,demand_standard_error_crore,crore rupees,Sampling error of the demand estimate (stratified by district).
+karnataka_state_estimates.csv,est_arrears_crore,crore rupees,Estimated arrears.
+karnataka_state_estimates.csv,est_current_year_demand_crore,crore rupees,Estimated current-year demand.
+karnataka_state_estimates.csv,est_collection_crore,crore rupees,Estimated total collection.
+karnataka_state_estimates.csv,collection_standard_error_crore,crore rupees,Sampling error of the collection estimate. A difference between two years is meaningful only if it is much larger than the two errors combined.
+karnataka_state_estimates.csv,collection_as_share_of_total_demand,ratio,Collection divided by total demand.
+odisha_panchayat_own_revenue_state_series.csv,year,text,Financial year (five years published in the report).
+odisha_panchayat_own_revenue_state_series.csv,tax_revenue_lakh,lakh rupees,Own tax revenue of all gram panchayats in Odisha.
+odisha_panchayat_own_revenue_state_series.csv,non_tax_revenue_lakh,lakh rupees,"Non-tax own revenue (fees, rents, minor minerals and similar)."
+odisha_panchayat_own_revenue_state_series.csv,total_own_revenue_lakh,lakh rupees,Tax plus non-tax.
+odisha_panchayat_own_revenue_state_series.csv,gram_panchayats,count,"Current number of gram panchayats (6,794), used for every year."
+odisha_panchayat_own_revenue_state_series.csv,own_revenue_per_gp_rupees,rupees,"Total own revenue divided by 6,794, rounded to the nearest 100."
+odisha_panchayat_own_revenue_state_series.csv,tax_share_pct,percent,Tax as a share of total own revenue.

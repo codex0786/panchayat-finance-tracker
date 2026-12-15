@@ -651,7 +651,10 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
         <li><a href="data/state_readiness.csv" download>State readiness for the 16th Finance Commission floor</a><span>Joined from the tables above</span></li>
         <li><a href="data/city_finances.csv" download>City government revenue by city</a><span>Praja Foundation, 2023-24</span></li>
         <li><a href="data/kerala_pilot_2024-25.csv" download>Kerala panchayat accounts, 38 panchayats</a><span>Published annual statements, 2024-25 (<a href="data/KERALA_PILOT_NOTE.md" download>method</a>)</span></li>
-        <li><a href="data/karnataka_gp_property_collection_2025-26_by_district.csv" download>Karnataka panchayat revenue collection, by district</a><span>Panchamitra portal, 1-in-6 sample of 989 panchayats, 2025-26 (<a href="data/KARNATAKA_SAMPLE_NOTE.md" download>method</a>)</span></li>
+        <li><a href="data/karnataka_collection_by_district.csv" download>Karnataka panchayat revenue collection, by district</a><span>Panchamitra portal, two separate 1-in-6 samples of 989 panchayats, 2024-25 and 2025-26 (<a href="data/KARNATAKA_NOTE.md" download>method</a>)</span></li>
+        <li><a href="data/karnataka_gp_property_collection_2024-25_sample.csv" download>Karnataka, the 989 named panchayats</a><span>Demand, arrears and collection for each, 2024-25</span></li>
+        <li><a href="data/karnataka_state_estimates.csv" download>Karnataka state estimates</a><span>Collection and demand with sampling error, both years</span></li>
+        <li><a href="data/odisha_panchayat_own_revenue_state_series.csv" download>Odisha panchayat own revenue, five years</a><span>6th State Finance Commission report, 2015-16 to 2023-24</span></li>
         <li><a href="data/DATA_DICTIONARY.md" download>Data dictionary</a><span>Fields, units, sources, caveats (also as <a href="data/data_dictionary.csv" download>CSV</a>)</span></li>
       </ul>
       <p class="muted">Village figures are state averages, not individual panchayats. Please cite the original publishers: RBI, the Ministry of Panchayati Raj and Praja Foundation.</p>
@@ -663,8 +666,12 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     </section>
     <section class="card" id="karnataka-note">
       <h2>A caution on Karnataka</h2>
-      <p>RBI’s figure for Karnataka shows about ₹27,000 of own revenue per village panchayat and no own tax. But Karnataka runs its own public lookup, Panchamitra, which lists demand and collection for each panchayat. In a 1-in-6 sample of 989 of its 5,933 panchayats for 2025-26, the middle panchayat collected about ₹11.6 lakh, and the state-wide estimate is about ₹1,237 crore, roughly 29% of the ₹4,276 crore demanded.</p>
-      <p>So read Karnataka’s village figures here, and the all-India totals, as understated. The portal does not say which tax heads it covers, its collection includes arrears recovered, and it is a sample, so district rows rest on 14 to 83 panchayats each. Collection ranges from about 15% of demand in Bidar to about 89% in Uttara Kannada. <a href="data/karnataka_gp_property_collection_2025-26_by_district.csv" download>The district table</a> and <a href="data/KARNATAKA_SAMPLE_NOTE.md" download>the method</a> are in the downloads above.</p>
+      <p>RBI’s figure for Karnataka shows about ₹27,000 of own revenue per village panchayat and no own tax. But Karnataka runs its own public lookup, Panchamitra, which lists demand and collection for each panchayat. Two separate 1-in-6 samples of 989 of its 5,933 panchayats give a state-wide collection of about ₹1,237 crore for 2025-26 and about ₹1,111 crore for 2024-25, roughly 29% and 28% of the demand. The middle panchayat collected about ₹11.6 lakh and ₹10.5 lakh.</p>
+      <p>So read Karnataka’s village figures here, and the all-India totals, as understated. The ₹126 crore gap between the years is only about 1.7 times its sampling error, so it hints at growth without proving it. The portal does not say which tax heads it covers, its collection includes arrears recovered, and the samples are separate draws, not the same panchayats twice. District rows rest on 14 to 83 panchayats each. In both years collection runs from about 15% of demand in Bidar to about 86% to 89% in Uttara Kannada. <a href="data/karnataka_collection_by_district.csv" download>The district table</a>, <a href="data/karnataka_gp_property_collection_2024-25_sample.csv" download>the named panchayats</a> and <a href="data/KARNATAKA_NOTE.md" download>the method</a> are in the downloads above.</p>
+    </section>
+    <section class="card" id="odisha-note">
+      <h2>What Odisha shows</h2>
+      <p>Odisha’s 6th State Finance Commission reports own revenue of all gram panchayats together. It rose from ₹26.7 crore in 2015-16 to ₹65.8 crore in 2023-24, about ₹39,000 to ₹97,000 per panchayat. The tax share fell from 29% to 16%, so the growth came from non-tax income. No panchayat-wise table is published, and the per-panchayat figure divides by today’s 6,794 panchayats for every year. <a href="data/odisha_panchayat_own_revenue_state_series.csv" download>The five-year series</a> is in the downloads above.</p>
     </section>
     <section class="card" id="stronger">
       <h2>What would make this stronger</h2>

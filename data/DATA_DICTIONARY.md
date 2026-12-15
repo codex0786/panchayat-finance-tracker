@@ -158,6 +158,13 @@ Source: Praja Foundation, Fiscal Empowerment of City Governments Report 2026 (Ma
 | `fees_per_person` | rupees per resident a year | Non-tax revenue per resident. |
 | `note` | text | Present only where the report does not show property tax separately. |
 
+## Added tables: Karnataka and Odisha
+Four more tables sit beside the five above. Every field is defined in `data_dictionary.csv`.
+- `karnataka_collection_by_district.csv`: demand and collection per panchayat by district, for two separate 1-in-6 samples (2024-25 and 2025-26).
+- `karnataka_gp_property_collection_2024-25_sample.csv`: the 989 named panchayats behind the 2024-25 rows.
+- `karnataka_state_estimates.csv`: state totals with standard errors. See `KARNATAKA_NOTE.md` for the method and limits.
+- `odisha_panchayat_own_revenue_state_series.csv`: own revenue of all gram panchayats together, 2015-16 to 2023-24, from the 6th State Finance Commission report.
+
 ## How to cite
 
 Cite the original publishers (RBI, Ministry of Panchayati Raj / eGramSwaraj, Praja Foundation, Sixteenth Finance Commission) and this tracker. Figures were transcribed and computed from their published tables; check the original publication before relying on a number for a decision. Contact the publishers about reuse terms.
