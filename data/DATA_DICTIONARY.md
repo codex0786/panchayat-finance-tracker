@@ -159,11 +159,13 @@ Source: Praja Foundation, Fiscal Empowerment of City Governments Report 2026 (Ma
 | `note` | text | Present only where the report does not show property tax separately. |
 
 ## Added tables: Karnataka and Odisha
-Six more tables sit beside the five above. Every field is defined in `data_dictionary.csv`.
+Nine more tables sit beside the five above. Every field is defined in `data_dictionary.csv`.
 - `karnataka_collection_by_district.csv`: demand and collection per panchayat by district, for two separate 1-in-6 samples (2024-25 and 2025-26).
 - `karnataka_gp_property_collection_2024-25_sample.csv`: the 989 named panchayats behind the 2024-25 rows.
 - `karnataka_state_estimates.csv`: state totals with standard errors. See `KARNATAKA_NOTE.md` for the method and limits.
 - `andhra_pradesh_panchayat_finances_state_series.csv` and `andhra_pradesh_osr_2025-26_top_districts_press.csv`: all-panchayat totals from the 5th State Finance Commission (2019-20 to 2023-24), and five districts from a 2026 newspaper report.
+- `haryana_pri_own_revenue_state_series.csv`: own revenue of all Haryana panchayat tiers, 2011-12 to 2020-21, with house-tax demand and collection (6th State Finance Commission).
+- `mopr_expert_committee_osr_by_state.csv` and `mopr_expert_committee_osr_all_india_series.csv`: state-wise and all-India own revenue of rural local bodies from the Ministry's Expert Committee report. Read the notes column: a 0 can mean not reported.
 - `odisha_panchayat_own_revenue_state_series.csv`: own revenue of all gram panchayats together, 2015-16 to 2023-24, from the 6th State Finance Commission report.
 
 ## How to cite

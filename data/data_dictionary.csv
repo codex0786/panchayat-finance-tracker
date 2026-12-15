@@ -158,3 +158,32 @@ andhra_pradesh_osr_2025-26_top_districts_press.csv,osr_collection_crore,Rs crore
 andhra_pradesh_osr_2025-26_top_districts_press.csv,collection_as_percent_of_demand,percent,"Collection divided by demand, computed here and rounded to one decimal."
 andhra_pradesh_osr_2025-26_top_districts_press.csv,source,text,Newspaper and date.
 andhra_pradesh_osr_2025-26_top_districts_press.csv,note,text,Secondary source; five districts only.
+haryana_pri_own_revenue_state_series.csv,year,text,"Financial year, 2011-12 to 2020-21."
+haryana_pri_own_revenue_state_series.csv,state,text,Haryana.
+haryana_pri_own_revenue_state_series.csv,own_tax_crore,Rs crore,Own tax revenue of all panchayati raj institutions (Table 5.1); house tax is the only own tax of gram panchayats.
+haryana_pri_own_revenue_state_series.csv,own_non_tax_crore,Rs crore,Own non-tax revenue (Table 5.1).
+haryana_pri_own_revenue_state_series.csv,total_own_revenue_crore,Rs crore,Own tax plus non-tax; the two parts add to the printed total in every year.
+haryana_pri_own_revenue_state_series.csv,tax_share_percent,percent,"Own tax as a share of total own revenue, computed here."
+haryana_pri_own_revenue_state_series.csv,house_tax_demand_crore,Rs crore,"House-tax demand (Table 5.3), 2015-16 to 2020-21 only."
+haryana_pri_own_revenue_state_series.csv,house_tax_collected_crore,Rs crore,House tax collected (Table 5.3); equals own tax revenue in each year shown.
+haryana_pri_own_revenue_state_series.csv,house_tax_collection_percent,percent,"Collected divided by demand, computed here and rounded to one decimal."
+haryana_pri_own_revenue_state_series.csv,source,text,Table and publisher.
+haryana_pri_own_revenue_state_series.csv,note,text,Caveats for the row.
+mopr_expert_committee_osr_by_state.csv,state,text,State or union territory.
+mopr_expert_committee_osr_by_state.csv,potential_house_tax_crore,Rs crore,The Committee's estimate of house tax that rural areas could yield (Table 7.1). Not a collection.
+mopr_expert_committee_osr_by_state.csv,actual_osr_2019_20_crore,Rs crore,Own source revenue reported to the Committee for 2019-20 (Table 7.1). 0 may mean not reported; empty means the state gave no data.
+mopr_expert_committee_osr_by_state.csv,actual_as_percent_of_potential,percent,"Actual divided by potential, computed here."
+mopr_expert_committee_osr_by_state.csv,avg_osr_2017_22_lakh,Rs lakh,Average annual own source revenue 2017-18 to 2021-22 (Table 7.3).
+mopr_expert_committee_osr_by_state.csv,avg_osr_2017_22_lakh_table_7_6,Rs lakh,"The different average the report gives in Table 7.6, for the six states where the two tables disagree."
+mopr_expert_committee_osr_by_state.csv,per_capita_osr_rupees,Rs per person,"Average OSR per person, using rural population from the Jal Jeevan Mission site (Table 7.3)."
+mopr_expert_committee_osr_by_state.csv,note,text,Caveats for the row.
+mopr_expert_committee_osr_by_state.csv,source,text,Report and tables.
+mopr_expert_committee_osr_all_india_series.csv,year,text,Financial year.
+mopr_expert_committee_osr_all_india_series.csv,scope,text,"All India, data from 30 states and UTs."
+mopr_expert_committee_osr_all_india_series.csv,osr_crore,Rs crore,Own source revenue of rural local bodies (Table 7.5).
+mopr_expert_committee_osr_all_india_series.csv,cfc_grants_crore,Rs crore,Central Finance Commission grants.
+mopr_expert_committee_osr_all_india_series.csv,sfc_grants_crore,Rs crore,State Finance Commission grants.
+mopr_expert_committee_osr_all_india_series.csv,total_crore,Rs crore,Total as printed.
+mopr_expert_committee_osr_all_india_series.csv,osr_share_percent,percent,"OSR divided by total, computed here."
+mopr_expert_committee_osr_all_india_series.csv,source,text,Table.
+mopr_expert_committee_osr_all_india_series.csv,note,text,Caveats.
